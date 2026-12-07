@@ -1,5 +1,6 @@
 using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
+using InnoShop.ProductManagement.Application.Products.Common;
 using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
 using InnoShop.SharedKernel.Security.Roles;
@@ -26,6 +27,12 @@ public class CreateProductCommandHandler(
             return priceResult.Errors;
         }
 
+        var specsResult = command.Specs.ToSpecs();
+        if (specsResult.IsError)
+        {
+            return specsResult.Errors;
+        }
+
         var images = new List<Image>();
         foreach (var imageUrl in command.ImageUrls)
         {
@@ -43,19 +50,12 @@ public class CreateProductCommandHandler(
             title: command.Title,
             description: command.Description,
             price: priceResult.Value,
+            specs: specsResult.Value,
             images: images);
 
         await productsRepository.AddAsync(product, cancellationToken);
         await unitOfWork.CommitChangesAsync(cancellationToken);
 
-        return new ProductResponse(
-            product.Id,
-            product.Title,
-            product.Description,
-            product.Price.Value,
-            product.Images.Select(i => i.Url).ToList(),
-            product.CreatedAt,
-            product.UpdatedAt,
-            product.IsActive);
+        return product.ToResponse();
     }
 }

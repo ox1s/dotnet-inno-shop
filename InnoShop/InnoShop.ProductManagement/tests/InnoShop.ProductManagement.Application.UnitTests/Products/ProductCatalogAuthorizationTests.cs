@@ -5,6 +5,7 @@ using InnoShop.ProductManagement.Application.Common.Models;
 using InnoShop.ProductManagement.Application.Products.Commands.CreateProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.DeleteProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.UpdateProduct;
+using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
 using InnoShop.SharedKernel.Security.Roles;
 using NSubstitute;
@@ -16,8 +17,14 @@ public class ProductCatalogAuthorizationTests
     private readonly IProductsRepository _productsRepository = Substitute.For<IProductsRepository>();
     private readonly IUnitOfWork _unitOfWork = Substitute.For<IUnitOfWork>();
     private readonly ICurrentUserProvider _currentUserProvider = Substitute.For<ICurrentUserProvider>();
-    private readonly Product _existingProduct =
-        Product.CreateProduct(Guid.NewGuid(), "iPhone 13", "Grade A", new Price(400m));
+    private static readonly SpecsRequest Specs = new("iPhone 14", 128, "Starlight", "Good", 88);
+
+    private readonly Product _existingProduct = Product.CreateProduct(
+        Guid.NewGuid(),
+        "iPhone 13",
+        "Grade A",
+        new Price(400m),
+        new Specs("iPhone 13", new StorageCapacity(128), "Midnight", ConditionGrade.Excellent, new BatteryHealth(91)));
 
     public ProductCatalogAuthorizationTests()
     {
@@ -37,7 +44,7 @@ public class ProductCatalogAuthorizationTests
         var handler = new CreateProductCommandHandler(_productsRepository, _unitOfWork, _currentUserProvider);
 
         var result = await handler.Handle(
-            new CreateProductCommand("iPhone 14", "Grade B", 500m, []), default);
+            new CreateProductCommand("iPhone 14", "Grade B", 500m, [], Specs), default);
 
         result.FirstError.Type.Should().Be(ErrorType.Forbidden);
         await _productsRepository.DidNotReceiveWithAnyArgs().AddAsync(default!, default);
@@ -50,7 +57,7 @@ public class ProductCatalogAuthorizationTests
         var handler = new CreateProductCommandHandler(_productsRepository, _unitOfWork, _currentUserProvider);
 
         var result = await handler.Handle(
-            new CreateProductCommand("iPhone 14", "Grade B", 500m, []), default);
+            new CreateProductCommand("iPhone 14", "Grade B", 500m, [], Specs), default);
 
         result.IsError.Should().BeFalse();
         await _productsRepository.ReceivedWithAnyArgs(1).AddAsync(default!, default);
@@ -63,7 +70,7 @@ public class ProductCatalogAuthorizationTests
         var handler = new UpdateProductCommandHandler(_productsRepository, _unitOfWork, _currentUserProvider);
 
         var result = await handler.Handle(
-            new UpdateProductCommand(_existingProduct.Id, "Changed", "Changed", 1m), default);
+            new UpdateProductCommand(_existingProduct.Id, "Changed", "Changed", 1m, Specs), default);
 
         result.FirstError.Type.Should().Be(ErrorType.Forbidden);
         _existingProduct.Title.Should().Be("iPhone 13");
@@ -76,7 +83,7 @@ public class ProductCatalogAuthorizationTests
         var handler = new UpdateProductCommandHandler(_productsRepository, _unitOfWork, _currentUserProvider);
 
         var result = await handler.Handle(
-            new UpdateProductCommand(_existingProduct.Id, "iPhone 13 Pro", "Grade A", 450m), default);
+            new UpdateProductCommand(_existingProduct.Id, "iPhone 13 Pro", "Grade A", 450m, Specs), default);
 
         result.IsError.Should().BeFalse();
         _existingProduct.Title.Should().Be("iPhone 13 Pro");

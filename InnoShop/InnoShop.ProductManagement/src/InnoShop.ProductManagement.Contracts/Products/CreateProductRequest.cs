@@ -4,4 +4,5 @@ public record CreateProductRequest(
     string Title,
     string Description,
     decimal Price,
-    List<string> ImageUrls);
+    List<string> ImageUrls,
+    SpecsRequest Specs);

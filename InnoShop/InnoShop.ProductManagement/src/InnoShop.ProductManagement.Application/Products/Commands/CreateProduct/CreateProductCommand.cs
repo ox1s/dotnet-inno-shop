@@ -8,4 +8,5 @@ public record CreateProductCommand(
     string Title,
     string Description,
     decimal Price,
-    List<string> ImageUrls) : IRequest<ErrorOr<ProductResponse>>;
+    List<string> ImageUrls,
+    SpecsRequest Specs) : IRequest<ErrorOr<ProductResponse>>;

@@ -1,5 +1,6 @@
 using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
+using InnoShop.ProductManagement.Application.Products.Common;
 using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
 using InnoShop.SharedKernel.Security.Roles;
@@ -33,7 +34,13 @@ public class UpdateProductCommandHandler(
             return priceResult.Errors;
         }
 
-        var updateResult = product.Update(command.Title, command.Description, priceResult.Value);
+        var specsResult = command.Specs.ToSpecs();
+        if (specsResult.IsError)
+        {
+            return specsResult.Errors;
+        }
+
+        var updateResult = product.Update(command.Title, command.Description, priceResult.Value, specsResult.Value);
         if (updateResult.IsError)
         {
             return updateResult.Errors;
@@ -42,14 +49,6 @@ public class UpdateProductCommandHandler(
         await productsRepository.UpdateAsync(product, cancellationToken);
         await unitOfWork.CommitChangesAsync(cancellationToken);
 
-        return new ProductResponse(
-            product.Id,
-            product.Title,
-            product.Description,
-            product.Price.Value,
-            product.Images.Select(i => i.Url).ToList(),
-            product.CreatedAt,
-            product.UpdatedAt,
-            product.IsActive);
+        return product.ToResponse();
     }
 }

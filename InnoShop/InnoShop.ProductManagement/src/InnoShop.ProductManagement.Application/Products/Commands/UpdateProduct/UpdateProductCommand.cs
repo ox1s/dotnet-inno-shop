@@ -8,4 +8,5 @@ public record UpdateProductCommand(
     Guid Id,
     string Title,
     string Description,
-    decimal Price) : IRequest<ErrorOr<ProductResponse>>;
+    decimal Price,
+    SpecsRequest Specs) : IRequest<ErrorOr<ProductResponse>>;

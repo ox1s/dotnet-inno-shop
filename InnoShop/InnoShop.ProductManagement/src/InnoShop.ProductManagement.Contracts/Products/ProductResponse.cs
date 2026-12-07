@@ -5,6 +5,7 @@ public record ProductResponse(
     string Title,
     string Description,
     decimal Price,
+    SpecsResponse Specs,
     List<string> ImageUrls,
     DateTime CreatedAt,
     DateTime UpdatedAt,

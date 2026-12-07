@@ -1,5 +1,6 @@
 using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
+using InnoShop.ProductManagement.Application.Products.Common;
 using InnoShop.ProductManagement.Contracts.Products;
 using MediatR;
 
@@ -12,15 +13,7 @@ public class ListProductsQueryHandler(IProductsRepository productsRepository)
     {
         var (products, totalCount) = await productsRepository.GetPagedAsync(query.Page, query.PageSize, cancellationToken);
 
-        var productResponses = products.Select(p => new ProductResponse(
-            p.Id,
-            p.Title,
-            p.Description,
-            p.Price.Value,
-            p.Images.Select(i => i.Url).ToList(),
-            p.CreatedAt,
-            p.UpdatedAt,
-            p.IsActive)).ToList();
+        var productResponses = products.Select(p => p.ToResponse()).ToList();
 
         var totalPages = (int)Math.Ceiling(totalCount / (double)query.PageSize);
 

@@ -1,4 +1,5 @@
 using FluentValidation;
+using InnoShop.ProductManagement.Application.Products.Common;
 
 namespace InnoShop.ProductManagement.Application.Products.Commands.CreateProduct;
 
@@ -17,5 +18,9 @@ public class CreateProductCommandValidator : AbstractValidator<CreateProductComm
         RuleFor(x => x.ImageUrls)
             .NotNull()
             .WithMessage("ImageUrls cannot be null.");
+
+        RuleFor(x => x.Specs)
+            .NotNull()
+            .SetValidator(new SpecsRequestValidator());
     }
 }

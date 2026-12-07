@@ -8,6 +8,7 @@ public sealed class Product : AggregateRoot
     public string Title { get; private set; } = null!;
     public string Description { get; private set; } = null!;
     public Price Price { get; private set; } = null!;
+    public Specs Specs { get; private set; } = null!;
     public DateTime CreatedAt { get; private set; }
     public DateTime UpdatedAt { get; private set; }
     public bool IsActive { get; private set; } = true;
@@ -22,6 +23,7 @@ public sealed class Product : AggregateRoot
         string title,
         string description,
         Price price,
+        Specs specs,
         IEnumerable<Image>? images = null)
     {
         var product = new Product(id)
@@ -29,6 +31,7 @@ public sealed class Product : AggregateRoot
             Title = title,
             Description = description,
             Price = price,
+            Specs = specs,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
@@ -41,7 +44,7 @@ public sealed class Product : AggregateRoot
         return product;
     }
 
-    public ErrorOr<Success> Update(string title, string description, Price price)
+    public ErrorOr<Success> Update(string title, string description, Price price, Specs specs)
     {
         if (string.IsNullOrWhiteSpace(title))
         {
@@ -51,6 +54,7 @@ public sealed class Product : AggregateRoot
         Title = title;
         Description = description;
         Price = price;
+        Specs = specs;
         UpdatedAt = DateTime.UtcNow;
         return Result.Success;
     }

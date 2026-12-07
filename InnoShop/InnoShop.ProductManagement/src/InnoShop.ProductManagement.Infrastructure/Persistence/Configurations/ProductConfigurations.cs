@@ -28,6 +28,41 @@ public class ProductConfigurations : IEntityTypeConfiguration<Product>
             .HasPrecision(18, 2)
             .IsRequired();
 
+        // Specs is stored in the products table. Storage and BatteryHealth use value converters
+        // rather than nested complex types: EF cannot pass nested complex values to Specs' constructor.
+        builder.ComplexProperty(p => p.Specs, specs =>
+        {
+            specs.Property(s => s.Model)
+                .HasColumnName("model")
+                .HasMaxLength(100)
+                .IsRequired();
+
+            specs.Property(s => s.Storage)
+                .HasConversion(
+                    storage => storage.Capacity,
+                    value => new StorageCapacity(value))
+                .HasColumnName("storage_gb")
+                .IsRequired();
+
+            specs.Property(s => s.Color)
+                .HasColumnName("color")
+                .HasMaxLength(50)
+                .IsRequired();
+
+            specs.Property(s => s.Condition)
+                .HasConversion<string>()
+                .HasColumnName("condition")
+                .HasMaxLength(20)
+                .IsRequired();
+
+            specs.Property(s => s.BatteryHealth)
+                .HasConversion(
+                    batteryHealth => batteryHealth.Percent,
+                    value => new BatteryHealth(value))
+                .HasColumnName("battery_health")
+                .IsRequired();
+        });
+
         builder.OwnsMany(p => p.Images, image =>
         {
             image.ToTable("product_images");

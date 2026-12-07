@@ -23,7 +23,8 @@ public class ProductsController(ISender mediator) : ApiController
             request.Title,
             request.Description,
             request.Price,
-            request.ImageUrls);
+            request.ImageUrls,
+            request.Specs);
 
         var result = await mediator.Send(command, cancellationToken);
 
@@ -74,7 +75,8 @@ public class ProductsController(ISender mediator) : ApiController
             id,
             request.Title,
             request.Description,
-            request.Price);
+            request.Price,
+            request.Specs);
 
         var result = await mediator.Send(command, cancellationToken);
 

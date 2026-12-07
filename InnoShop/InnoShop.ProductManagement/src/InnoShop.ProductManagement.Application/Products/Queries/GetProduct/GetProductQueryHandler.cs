@@ -1,5 +1,6 @@
 using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
+using InnoShop.ProductManagement.Application.Products.Common;
 using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
 using MediatR;
@@ -18,14 +19,6 @@ public class GetProductQueryHandler(IProductsRepository productsRepository)
             return ProductErrors.NotFound;
         }
 
-        return new ProductResponse(
-            product.Id,
-            product.Title,
-            product.Description,
-            product.Price.Value,
-            product.Images.Select(i => i.Url).ToList(),
-            product.CreatedAt,
-            product.UpdatedAt,
-            product.IsActive);
+        return product.ToResponse();
     }
 }

@@ -9,7 +9,6 @@
 	<PackageReference Include="BCrypt.Net-Next" />
 	<PackageReference Include="FluentEmail.Core" />
 	<PackageReference Include="FluentEmail.Smtp" />
-	<PackageReference Include="Microsoft.AspNetCore.Authentication" />
 	<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
 	<PackageReference Include="Microsoft.Data.Sqlite.Core" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore" />
@@ -25,9 +24,4 @@
 	<PackageReference Include="System.IdentityModel.Tokens.Jwt" />
 	<PackageReference Include="Aspire.Hosting.RabbitMQ" />
   </ItemGroup>
-  <PropertyGroup>
-	<TargetFramework>net10.0</TargetFramework>
-	<ImplicitUsings>enable</ImplicitUsings>
-	<Nullable>enable</Nullable>
-  </PropertyGroup>
 </Project>

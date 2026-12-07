@@ -1,0 +1,8 @@
+{
+  "appHost": {
+    "path": "InnoShop.AppHost/InnoShop.AppHost.csproj"
+  },
+  "sdk": {
+    "version": "17.0.1"
+  }
+}

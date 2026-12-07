@@ -26,7 +26,7 @@ var builder = WebApplication.CreateBuilder(args);
 
     builder.AddSqlServerClient("innoshop-users");
     builder.AddRabbitMQClient("messaging");
-    builder.AddMinioClient("minio");
+    builder.AddMinioClient("blob-storage");
 
     builder.Services
         .AddApplication()
@@ -64,4 +64,3 @@ var app = builder.Build();
 
     app.Run();
 }
-

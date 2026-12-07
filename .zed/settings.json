@@ -9,6 +9,8 @@
       ],
       "format_on_save": "on",
       "tab_size": 4,
+      // Ruler at max_line_length from .editorconfig; Roslyn does not wrap for you.
+      "wrap_guides": [120],
       // Sort usings and drop unused ones whenever the file is formatted.
       "code_actions_on_format": {
         "source.organizeImports": true

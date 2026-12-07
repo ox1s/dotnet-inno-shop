@@ -37,5 +37,38 @@
     "label": "aspire: stop",
     "command": "aspire stop",
     "cwd": "$ZED_WORKTREE_ROOT/InnoShop"
+  },
+  // "csharp: new ..." writes `namespace <Project>.<Folders>;` + `public ... Name`:
+  //  - with a name selected (e.g. an unknown type in your code): creates Name.cs
+  //    next to the open file and opens it;
+  //  - with nothing selected: fills the open file if it is empty (Name = file name).
+  // The first run compiles the script (~2 min); later runs take about a second.
+  {
+    "label": "csharp: new record",
+    "command": "dotnet",
+    "args": ["run", "$ZED_WORKTREE_ROOT/.zed/scripts/fill-csharp-type.cs", "--", "record", "$ZED_FILE", "${ZED_SELECTED_TEXT:}"],
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "csharp: new class",
+    "command": "dotnet",
+    "args": ["run", "$ZED_WORKTREE_ROOT/.zed/scripts/fill-csharp-type.cs", "--", "class", "$ZED_FILE", "${ZED_SELECTED_TEXT:}"],
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "csharp: new enum",
+    "command": "dotnet",
+    "args": ["run", "$ZED_WORKTREE_ROOT/.zed/scripts/fill-csharp-type.cs", "--", "enum", "$ZED_FILE", "${ZED_SELECTED_TEXT:}"],
+    "reveal": "no_focus",
+    "hide": "on_success"
+  },
+  {
+    "label": "csharp: new interface",
+    "command": "dotnet",
+    "args": ["run", "$ZED_WORKTREE_ROOT/.zed/scripts/fill-csharp-type.cs", "--", "interface", "$ZED_FILE", "${ZED_SELECTED_TEXT:}"],
+    "reveal": "no_focus",
+    "hide": "on_success"
   }
 ]

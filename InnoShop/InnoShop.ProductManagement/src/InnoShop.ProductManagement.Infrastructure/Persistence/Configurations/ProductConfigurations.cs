@@ -16,7 +16,6 @@ public class ProductConfigurations : IEntityTypeConfiguration<Product>
 
         builder.Property(p => p.Title).IsRequired().HasMaxLength(500);
         builder.Property(p => p.Description).HasMaxLength(5000);
-        builder.Property(p => p.SellerId).IsRequired();
         builder.Property(p => p.CreatedAt).IsRequired();
         builder.Property(p => p.UpdatedAt).IsRequired();
         builder.Property(p => p.IsActive).IsRequired();

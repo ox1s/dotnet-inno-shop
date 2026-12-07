@@ -23,13 +23,9 @@ public class DeleteProductCommandHandler(
 
         var currentUser = currentUserProvider.GetCurrentUser();
 
-        // Check if user is the owner or admin
-        var isOwner = product.SellerId == currentUser.Id;
-        var isAdmin = currentUser.Roles.Contains(AppRoles.Admin);
-
-        if (!isOwner && !isAdmin)
+        if (!currentUser.Roles.Contains(AppRoles.Admin))
         {
-            return Error.Forbidden("Product.Forbidden", "You can only delete your own products or must be an admin.");
+            return ProductErrors.Forbidden;
         }
 
         // Soft delete

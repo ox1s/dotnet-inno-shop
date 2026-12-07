@@ -36,32 +36,4 @@ public class CreateUserTests(MediatorFactory mediatorFactory)
         dbUser.Should().NotBeNull();
         dbUser!.Email.Value.Should().Be("newuser@test.com");
     }
-
-    [Fact]
-    public async Task CreateUser_WhenDuplicateEmail_ShouldReturnValidationError()
-    {
-        mediatorFactory.ResetDatabase();
-
-        using var scope = mediatorFactory.Services.CreateScope();
-        var mediator = scope.ServiceProvider.GetRequiredService<IMediator>();
-        var dbContext = scope.ServiceProvider.GetRequiredService<UserManagementDbContext>();
-
-        dbContext.AttachRange(Role.List);
-        // --------------------------------------------------------------------------------
-
-
-        var existing = UserFactory.CreateUserWithProfile(email: Email.Create("dup@test.com").Value);
-        dbContext.Users.Add(existing);
-        await dbContext.SaveChangesAsync();
-
-        var command = UserCommandFactory.CreateCreateUserCommand(
-            email: "dup@test.com",
-            password: "P@ssw0rd!"
-        );
-
-        var result = await mediator.Send(command);
-
-        result.IsError.Should().BeTrue();
-        result.Errors.Should().Contain(e => e.Code.Contains("Email") || e.Code.Contains("Conflict"));
-    }
 }

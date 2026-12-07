@@ -5,8 +5,6 @@ public record ProductResponse(
     string Title,
     string Description,
     decimal Price,
-    Guid SellerId,
-    SellerInfoResponse SellerInfo,
     List<string> ImageUrls,
     DateTime CreatedAt,
     DateTime UpdatedAt,

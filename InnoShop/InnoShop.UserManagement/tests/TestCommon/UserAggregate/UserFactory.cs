@@ -15,30 +15,4 @@ public static class UserFactory
             passwordHash ?? Constants.User.PasswordHash
         );
     }
-    public static UserProfile CreateUserProfile(
-        FirstName? firstName = null,
-        LastName? lastName = null,
-        AvatarUrl? avatarUrl = null,
-        PhoneNumber? phoneNumber = null,
-        Location? location = null)
-    {
-        return UserProfile.Create(
-            firstName ?? Constants.UserProfile.FirstName,
-            lastName ?? Constants.UserProfile.LastName,
-            avatarUrl ?? Constants.UserProfile.AvatarUrl,
-            phoneNumber ?? Constants.UserProfile.ValidPhoneNumberBelarus,
-            location ?? Constants.UserProfile.ValidLocationBelarus
-        ).Value;
-    }
-    public static User CreateUserWithProfile(
-        Email? email = null,
-        UserProfile? userProfile = null)
-    {
-        var user = CreateUser(email);
-        var profile = userProfile ?? CreateUserProfile();
-
-        user.CreateUserProfile(profile);
-
-        return user;
-    }
 }

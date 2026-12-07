@@ -8,12 +8,4 @@ public static class AppPermissions
         public const string Delete = "user:delete";
         public const string Read = "user:read";
     }
-    public static class UserProfile
-    {
-        public const string Create = "profile:create";
-        public const string Read = "profile:read";
-        public const string Update = "profile:update";
-        public const string Activate = "profile:activate";
-        public const string Deactivate = "profile:deactivate";
-    }
 }

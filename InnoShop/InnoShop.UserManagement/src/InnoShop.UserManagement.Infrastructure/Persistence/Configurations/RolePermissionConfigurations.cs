@@ -18,42 +18,6 @@ public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermissi
             {
                 RoleId = Role.Registered.Id,
                 PermissionId = Permission.UserRead.Id
-            },
-            new RolePermission
-            {
-                RoleId = Role.Registered.Id,
-                PermissionId = Permission.UserProfileRead.Id
-            },
-
-            // Verified - может создать профиль
-            new RolePermission
-            {
-                RoleId = Role.Verified.Id,
-                PermissionId = Permission.UserProfileCreate.Id
-            },
-
-            new RolePermission
-            {
-                RoleId = Role.Seller.Id,
-                PermissionId = Permission.UserProfileUpdate.Id
-            },
-
-            // Admin - полные права
-            new RolePermission
-            {
-                RoleId = Role.Admin.Id,
-                PermissionId = Permission.UserDelete.Id
-            },
-            new RolePermission
-            {
-                RoleId = Role.Admin.Id,
-                PermissionId = Permission.UserProfileActivate.Id
-            },
-            new RolePermission
-            {
-                RoleId = Role.Admin.Id,
-                PermissionId = Permission.UserProfileDeactivate.Id
-            }
-        );
+            });
     }
 }

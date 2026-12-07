@@ -80,15 +80,13 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
 
             var allPermissions = new List<string>
             {
-                AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete,
-                AppPermissions.UserProfile.Create, AppPermissions.UserProfile.Read, AppPermissions.UserProfile.Update,
-                AppPermissions.UserProfile.Activate, AppPermissions.UserProfile.Deactivate
+                AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete
             };
             _currentUserProviderMock.GetCurrentUser().Returns(new CurrentUser(
                 DefaultUserId,
                 "test@test.com",
                 allPermissions,
-                new List<string> { AppRoles.Admin, AppRoles.Seller, AppRoles.Registered }
+                new List<string> { AppRoles.Admin, AppRoles.Registered }
             ));
 
             ResetCurrentUser();
@@ -123,16 +121,14 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
     {
         var allPermissions = new List<string>
         {
-            AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete,
-            AppPermissions.UserProfile.Create, AppPermissions.UserProfile.Read, AppPermissions.UserProfile.Update,
-            AppPermissions.UserProfile.Activate, AppPermissions.UserProfile.Deactivate
+            AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete
         };
 
         _currentUserProviderMock.GetCurrentUser().Returns(new CurrentUser(
             DefaultUserId,
             "test@test.com",
             allPermissions,
-            new List<string> { AppRoles.Admin, AppRoles.Seller, AppRoles.Registered }
+            new List<string> { AppRoles.Admin, AppRoles.Registered }
         ));
     }
 
@@ -144,11 +140,8 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
 
     public void SetCurrentUser(Guid userId, List<string>? roles = null, List<string>? permissions = null)
     {
-        var effectiveRoles = roles ?? [AppRoles.Seller, AppRoles.Registered];
-        var effectivePermissions = permissions ??
-        [
-            AppPermissions.UserProfile.Update
-        ];
+        var effectiveRoles = roles ?? [AppRoles.Registered];
+        var effectivePermissions = permissions ?? [];
 
         _currentUserProviderMock.GetCurrentUser().Returns(new CurrentUser(
             userId,

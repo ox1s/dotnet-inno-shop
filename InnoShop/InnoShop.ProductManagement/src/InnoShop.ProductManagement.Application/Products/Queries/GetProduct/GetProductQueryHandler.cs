@@ -20,10 +20,6 @@ public class GetProductQueryHandler(IProductsRepository productsRepository)
             product.Title,
             product.Description,
             product.Price.Value,
-            product.SellerId,
-            new SellerInfoResponse(
-                product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

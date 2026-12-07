@@ -8,11 +8,9 @@ public sealed class Product : AggregateRoot
     public string Title { get; private set; } = null!;
     public string Description { get; private set; } = null!;
     public Price Price { get; private set; } = null!;
-    public Guid SellerId { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime UpdatedAt { get; private set; }
     public bool IsActive { get; private set; } = true;
-    public SellerSnapshot SellerInfo { get; private set; } = null!;
 
     private readonly List<Image> _images = new();
     public IReadOnlyList<Image> Images => _images.ToList();
@@ -24,8 +22,6 @@ public sealed class Product : AggregateRoot
         string title,
         string description,
         Price price,
-        Guid sellerId,
-        SellerSnapshot sellerInfo,
         IEnumerable<Image>? images = null)
     {
         var product = new Product(id)
@@ -33,8 +29,6 @@ public sealed class Product : AggregateRoot
             Title = title,
             Description = description,
             Price = price,
-            SellerId = sellerId,
-            SellerInfo = sellerInfo,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
@@ -82,12 +76,6 @@ public sealed class Product : AggregateRoot
     public void Restore()
     {
         IsActive = true;
-        UpdatedAt = DateTime.UtcNow;
-    }
-
-    public void UpdateSellerInfo(SellerSnapshot newInfo)
-    {
-        SellerInfo = newInfo;
         UpdatedAt = DateTime.UtcNow;
     }
 

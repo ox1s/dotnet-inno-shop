@@ -2,6 +2,7 @@ using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
 using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
+using InnoShop.SharedKernel.Security.Roles;
 using MediatR;
 
 namespace InnoShop.ProductManagement.Application.Products.Commands.UpdateProduct;
@@ -14,13 +15,14 @@ public class UpdateProductCommandHandler(
 {
     public async Task<ErrorOr<ProductResponse>> Handle(UpdateProductCommand command, CancellationToken cancellationToken)
     {
+        if (!currentUserProvider.GetCurrentUser().Roles.Contains(AppRoles.Admin))
+        {
+            return ProductErrors.Forbidden;
+        }
+
         var product = await productsRepository.GetByIdAsync(command.Id, cancellationToken);
 
         if (product is null) return ProductErrors.NotFound;
-
-        var currentUser = currentUserProvider.GetCurrentUser();
-
-        if (product.SellerId != currentUser.Id) return ProductErrors.Forbidden;
 
         var priceResult = Price.Create(command.Price);
         if (priceResult.IsError) return priceResult.Errors;
@@ -36,10 +38,6 @@ public class UpdateProductCommandHandler(
             product.Title,
             product.Description,
             product.Price.Value,
-            product.SellerId,
-            new SellerInfoResponse(
-                product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

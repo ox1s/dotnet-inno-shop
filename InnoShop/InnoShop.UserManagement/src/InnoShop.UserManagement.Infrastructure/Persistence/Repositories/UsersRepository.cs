@@ -39,7 +39,6 @@ public class UsersRepository(UserManagementDbContext dbContext) : IUsersReposito
         return await dbContext.Users
             .Include(u => u.Roles)
             .ThenInclude(r => r.Permissions)
-            .Include(u => u.UserProfile)
             .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
     }
 

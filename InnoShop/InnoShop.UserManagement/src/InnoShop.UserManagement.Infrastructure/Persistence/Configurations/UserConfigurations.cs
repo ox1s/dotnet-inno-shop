@@ -32,44 +32,6 @@ public class UserConfigurations : IEntityTypeConfiguration<User>
         builder.Property(u => u.PasswordResetTokenExpiration)
             .IsRequired(false);
 
-        builder.OwnsOne(u => u.UserProfile, profileBuilder =>
-        {
-            profileBuilder.Property(p => p.FirstName)
-                .HasMaxLength(200)
-                .HasConversion(n => n.Value, v => new FirstName(v))
-                .HasColumnName("first_name");
-
-            profileBuilder.Property(p => p.LastName)
-                .HasMaxLength(200)
-                .HasConversion(n => n.Value, v => new LastName(v))
-                .HasColumnName("last_name");
-
-            profileBuilder.Property(p => p.AvatarUrl)
-                .HasMaxLength(2048)
-                .HasConversion(a => a.Value, v => new AvatarUrl(v))
-                .HasColumnName("avatar_url");
-
-            profileBuilder.Property(p => p.PhoneNumber)
-                .HasMaxLength(50)
-                .HasConversion(p => p.Value, v => new PhoneNumber(v))
-                .HasColumnName("phone_number");
-
-            profileBuilder.OwnsOne(p => p.Location, locationBuilder =>
-            {
-                locationBuilder.Property(l => l.Country)
-                    .HasConversion(
-                        c => c.Name,
-                        n => Country.FromName(n, false))
-                    .HasMaxLength(100)
-                    .HasColumnName("country");
-
-                locationBuilder.Property(l => l.State).HasMaxLength(100).HasColumnName("state");
-                locationBuilder.Property(l => l.City).HasMaxLength(100).HasColumnName("city");
-            });
-        });
-
-        builder.Navigation(u => u.UserProfile).IsRequired(false);
-
         builder.Property("_passwordHash")
             .HasColumnName("password_hash");
 

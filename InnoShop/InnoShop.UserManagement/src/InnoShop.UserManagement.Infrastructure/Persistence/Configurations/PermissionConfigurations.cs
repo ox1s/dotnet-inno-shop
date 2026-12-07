@@ -14,11 +14,6 @@ public class PermissionConfiguration : IEntityTypeConfiguration<Permission>
 
         builder.HasData(
             Permission.UserRead,
-            Permission.UserDelete,
-            Permission.UserProfileCreate,
-            Permission.UserProfileUpdate,
-            Permission.UserProfileRead,
-            Permission.UserProfileActivate,
-            Permission.UserProfileDeactivate);
+            Permission.UserDelete);
     }
 }

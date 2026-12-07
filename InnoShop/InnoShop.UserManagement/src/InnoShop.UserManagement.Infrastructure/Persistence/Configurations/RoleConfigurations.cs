@@ -17,8 +17,6 @@ public class RoleConfiguration : IEntityTypeConfiguration<Role>
             .UsingEntity<RolePermission>();
 
         builder.HasData(
-            Role.Seller,
-            Role.Verified,
             Role.Admin,
             Role.Registered);
 

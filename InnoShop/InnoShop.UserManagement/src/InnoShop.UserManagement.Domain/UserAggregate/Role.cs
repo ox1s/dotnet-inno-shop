@@ -8,7 +8,6 @@ public sealed class Role
     public static readonly Role Registered = new(1, AppRoles.Registered);
     public static readonly Role Admin = new(2, AppRoles.Admin);
     public static readonly Role Verified = new(3, AppRoles.Verified);
-    public static readonly Role Seller = new(4, AppRoles.Seller);
 
     public int Id { get; init; }
 
@@ -28,7 +27,6 @@ public sealed class Role
     [
         Registered,
         Admin,
-        Verified,
-        Seller
+        Verified
     ];
 }

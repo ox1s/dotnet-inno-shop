@@ -67,7 +67,6 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<ProductManagementDbContext>());
         services.AddScoped<IProductsRepository, ProductsRepository>();
-        services.AddScoped<Application.Common.Interfaces.IUserGateway, Services.UserGateway>();
 
         return services;
     }

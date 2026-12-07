@@ -7,11 +7,6 @@ public sealed class Permission
 {
     public static readonly Permission UserRead = new(1, AppPermissions.User.Read);
     public static readonly Permission UserDelete = new(2, AppPermissions.User.Delete);
-    public static readonly Permission UserProfileCreate = new(3, AppPermissions.UserProfile.Create);
-    public static readonly Permission UserProfileUpdate = new(4, AppPermissions.UserProfile.Update);
-    public static readonly Permission UserProfileRead = new(5, AppPermissions.UserProfile.Read);
-    public static readonly Permission UserProfileActivate = new(6, AppPermissions.UserProfile.Activate);
-    public static readonly Permission UserProfileDeactivate = new(7, AppPermissions.UserProfile.Deactivate);
 
     private Permission(int id, string name)
     {
@@ -27,11 +22,6 @@ public sealed class Permission
     public static IReadOnlyList<Permission> List =>
     [
         UserRead,
-        UserDelete,
-        UserProfileCreate,
-        UserProfileUpdate,
-        UserProfileRead,
-        UserProfileActivate,
-        UserProfileDeactivate
+        UserDelete
     ];
 }

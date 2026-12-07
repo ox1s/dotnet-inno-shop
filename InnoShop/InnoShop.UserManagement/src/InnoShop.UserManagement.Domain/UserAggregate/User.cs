@@ -13,7 +13,6 @@ public sealed class User : AggregateRoot
     public Email Email { get; private set; } = null!;
     private readonly List<Role> _roles = new();
     public IReadOnlyCollection<Role> Roles => _roles.ToList();
-    public UserProfile? UserProfile { get; private set; }
 
     public bool IsActive { get; private set; } = true;
 
@@ -118,36 +117,6 @@ public sealed class User : AggregateRoot
         return user;
     }
 
-    public ErrorOr<Success> CreateUserProfile(UserProfile userProfile)
-    {
-        if (UserProfile is not null)
-        {
-            return UserErrors.CannotCreateMoreThanOneProfile;
-        }
-
-        UserProfile = userProfile;
-
-        DomainEvents.Add(new UserProfileUpdatedEvent(this));
-
-        _roles.Add(Role.Seller);
-
-        return Result.Success;
-    }
-
-    public ErrorOr<Success> UpdateUserProfile(UserProfile updatedUserProfile)
-    {
-        if (UserProfile is null)
-        {
-            return UserErrors.UserMustCreateAUserProfile;
-        }
-
-        UserProfile = updatedUserProfile;
-
-        DomainEvents.Add(new UserProfileUpdatedEvent(this));
-
-        return Result.Success;
-    }
-
     public ErrorOr<Success> ActivateUser()
     {
         if (IsActive)
@@ -167,16 +136,8 @@ public sealed class User : AggregateRoot
         }
         IsActive = false;
 
-        DomainEvents.Add(new UserProfileDeactivatedEvent(Id));
         return Result.Success;
     }
 
-    public bool CanSell()
-    {
-        return IsActive && UserProfile is not null;
-    }
-
-    // TODO: Метод для генерации токуна подтверждения
-    // TODO: ConfirmEmail(string token)
     private User() { }
 }

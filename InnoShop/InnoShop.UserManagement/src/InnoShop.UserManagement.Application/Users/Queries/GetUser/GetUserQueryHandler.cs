@@ -21,14 +21,6 @@ public class GetUserQueryHandler(
             user.Email.Value,
             user.Roles.Select(r => r.Name).ToList(),
             user.IsEmailVerified,
-            user.IsActive,
-            user.UserProfile != null ? new UserProfileResponse(
-                user.Id,
-                user.UserProfile.FirstName.Value,
-                user.UserProfile.LastName.Value,
-                user.UserProfile.AvatarUrl.Value,
-                user.UserProfile.PhoneNumber.Value,
-                user.UserProfile.Location.Country.Name,
-                user.UserProfile.Location.City) : null);
+            user.IsActive);
     }
 }

@@ -13,13 +13,6 @@ public class ProductsRepository(ProductManagementDbContext dbContext) : IProduct
         return await query.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 
-    public async Task<List<Product>> GetBySellerIdAsync(Guid sellerId, CancellationToken cancellationToken, bool ignoreQueryFilters = false)
-    {
-        var query = dbContext.Products.AsQueryable();
-        if (ignoreQueryFilters) query = query.IgnoreQueryFilters();
-        return await query.Where(p => p.SellerId == sellerId).ToListAsync(cancellationToken);
-    }
-
     public async Task AddAsync(Product product, CancellationToken cancellationToken)
     {
         await dbContext.Products.AddAsync(product, cancellationToken);

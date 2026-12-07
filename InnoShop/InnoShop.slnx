@@ -12,6 +12,9 @@
     <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Domain/InnoShop.ProductManagement.Domain.csproj" />
     <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Infrastructure/InnoShop.ProductManagement.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/InnoShop.ProductManagement/tests/">
+    <Project Path="InnoShop.ProductManagement/tests/InnoShop.ProductManagement.Application.UnitTests/InnoShop.ProductManagement.Application.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/InnoShop.UserManagement/">
     <File Path="InnoShop.UserManagement/request/Authentication/ForgotPassword.http" />
     <File Path="InnoShop.UserManagement/request/Authentication/Login.http" />

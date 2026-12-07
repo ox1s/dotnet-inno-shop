@@ -2,6 +2,7 @@ using ErrorOr;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
 using InnoShop.ProductManagement.Contracts.Products;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
+using InnoShop.SharedKernel.Security.Roles;
 using MediatR;
 
 namespace InnoShop.ProductManagement.Application.Products.Commands.CreateProduct;
@@ -9,17 +10,15 @@ namespace InnoShop.ProductManagement.Application.Products.Commands.CreateProduct
 public class CreateProductCommandHandler(
     IProductsRepository productsRepository,
     IUnitOfWork unitOfWork,
-    ICurrentUserProvider currentUserProvider,
-    IUserGateway userGateway)
+    ICurrentUserProvider currentUserProvider)
     : IRequestHandler<CreateProductCommand, ErrorOr<ProductResponse>>
 {
     public async Task<ErrorOr<ProductResponse>> Handle(CreateProductCommand command, CancellationToken cancellationToken)
     {
-        var currentUser = currentUserProvider.GetCurrentUser();
-        var sellerId = currentUser.Id;
-
-        var sellerSnapshotResult = await userGateway.GetSellerSnapshotAsync(sellerId, cancellationToken);
-        if (sellerSnapshotResult.IsError) return sellerSnapshotResult.Errors;
+        if (!currentUserProvider.GetCurrentUser().Roles.Contains(AppRoles.Admin))
+        {
+            return ProductErrors.Forbidden;
+        }
 
         var priceResult = Price.Create(command.Price);
         if (priceResult.IsError) return priceResult.Errors;
@@ -37,8 +36,6 @@ public class CreateProductCommandHandler(
             title: command.Title,
             description: command.Description,
             price: priceResult.Value,
-            sellerId: sellerId,
-            sellerInfo: sellerSnapshotResult.Value,
             images: images);
 
         await productsRepository.AddAsync(product, cancellationToken);
@@ -49,10 +46,6 @@ public class CreateProductCommandHandler(
             product.Title,
             product.Description,
             product.Price.Value,
-            product.SellerId,
-            new SellerInfoResponse(
-                product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

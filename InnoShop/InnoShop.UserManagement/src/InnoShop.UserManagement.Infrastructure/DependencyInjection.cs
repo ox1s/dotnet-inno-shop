@@ -118,7 +118,6 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<UserManagementDbContext>());
         services.AddScoped<IUsersRepository, UsersRepository>();
-        services.AddScoped<IReviewsRepository, ReviewsRepository>();
 
         return services;
     }

@@ -20,8 +20,7 @@ public class ListProductsQueryHandler(IProductsRepository productsRepository)
             p.SellerId,
             new SellerInfoResponse(
                 p.SellerInfo.FullName,
-                p.SellerInfo.AvatarUrl,
-                p.SellerInfo.Rating),
+                p.SellerInfo.AvatarUrl),
             p.Images.Select(i => i.Url).ToList(),
             p.CreatedAt,
             p.UpdatedAt,

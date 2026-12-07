@@ -29,23 +29,6 @@ public class ProductConfigurations : IEntityTypeConfiguration<Product>
             .HasPrecision(18, 2)
             .IsRequired();
 
-        builder.OwnsOne(p => p.SellerInfo, si =>
-        {
-            si.Property(s => s.FullName)
-                .HasColumnName("seller_full_name")
-                .HasMaxLength(400)
-                .IsRequired();
-
-            si.Property(s => s.AvatarUrl)
-                .HasColumnName("seller_avatar_url")
-                .HasMaxLength(2048);
-
-            si.Property(s => s.Rating)
-                .HasColumnName("seller_rating")
-                .HasPrecision(3, 2);
-        });
-
-
         builder.OwnsMany(p => p.Images, image =>
         {
             image.ToTable("product_images");

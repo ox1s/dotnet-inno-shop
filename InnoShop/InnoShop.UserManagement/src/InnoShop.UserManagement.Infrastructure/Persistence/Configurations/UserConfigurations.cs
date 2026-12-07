@@ -32,14 +32,6 @@ public class UserConfigurations : IEntityTypeConfiguration<User>
         builder.Property(u => u.PasswordResetTokenExpiration)
             .IsRequired(false);
 
-        builder.OwnsOne(u => u.RatingSummary, ratingSummary =>
-        {
-            ratingSummary.Property(x => x.TotalScore)
-                .HasColumnName("total_score");
-            ratingSummary.Property(x => x.NumberOfReviews)
-                .HasColumnName("number_of_reviews");
-        });
-
         builder.OwnsOne(u => u.UserProfile, profileBuilder =>
         {
             profileBuilder.Property(p => p.FirstName)

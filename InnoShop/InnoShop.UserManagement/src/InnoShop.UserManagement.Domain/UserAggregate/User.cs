@@ -24,11 +24,6 @@ public sealed class User : AggregateRoot
     public string? PasswordResetToken { get; private set; }
     public DateTime? PasswordResetTokenExpiration { get; private set; }
 
-
-    public RatingSummary RatingSummary { get; private set; } = RatingSummary.Empty;
-    public double AverageRating => RatingSummary.Average;
-    public int ReviewCount => RatingSummary.NumberOfReviews;
-
     private string _passwordHash = null!;
 
 
@@ -176,37 +171,6 @@ public sealed class User : AggregateRoot
         return Result.Success;
     }
 
-    // Может тут проверять на UserProfile is not null это же бизнес логика
-    public ErrorOr<Success> ApplyNewRating(int ratingValue)
-    {
-        RatingSummary = RatingSummary.AddRating(ratingValue);
-        return Result.Success;
-    }
-
-    public ErrorOr<Success> ApplyRatingRemoval(int ratingValue)
-    {
-        if (RatingSummary.NumberOfReviews == 0)
-        {
-            return UserErrors.RatingMismatch;
-        }
-        RatingSummary = RatingSummary.RemoveRating(ratingValue);
-
-        return Result.Success;
-    }
-
-    public ErrorOr<Success> ApplyRatingUpdate(int oldRating, int newRating)
-    {
-        if (RatingSummary.NumberOfReviews == 0)
-        {
-            return UserErrors.RatingMismatch;
-        }
-
-        RatingSummary = RatingSummary
-            .RemoveRating(oldRating)
-            .AddRating(newRating);
-
-        return Result.Success;
-    }
     public bool CanSell()
     {
         return IsActive && UserProfile is not null;

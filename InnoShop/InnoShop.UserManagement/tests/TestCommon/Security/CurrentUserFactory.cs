@@ -14,7 +14,7 @@ public static class CurrentUserFactory
         return new CurrentUser(
             id ?? Guid.NewGuid(),
             email ?? Constants.User.Email.Value,
-            permissions ?? Constants.User.Permissions,
+            permissions ?? [],
             roles ?? Constants.User.Roles);
     }
 }

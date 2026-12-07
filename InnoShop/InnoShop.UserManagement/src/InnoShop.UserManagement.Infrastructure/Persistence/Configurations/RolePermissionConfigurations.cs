@@ -24,11 +24,6 @@ public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermissi
                 RoleId = Role.Registered.Id,
                 PermissionId = Permission.UserProfileRead.Id
             },
-            new RolePermission
-            {
-                RoleId = Role.Registered.Id,
-                PermissionId = Permission.ReviewRead.Id
-            },
 
             // Verified - может создать профиль
             new RolePermission
@@ -37,22 +32,6 @@ public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermissi
                 PermissionId = Permission.UserProfileCreate.Id
             },
 
-            // Seller - полные права на отзывы и профиль
-            new RolePermission
-            {
-                RoleId = Role.Seller.Id,
-                PermissionId = Permission.ReviewCreate.Id
-            },
-            new RolePermission
-            {
-                RoleId = Role.Seller.Id,
-                PermissionId = Permission.ReviewDelete.Id
-            },
-            new RolePermission
-            {
-                RoleId = Role.Seller.Id,
-                PermissionId = Permission.ReviewUpdate.Id
-            },
             new RolePermission
             {
                 RoleId = Role.Seller.Id,

@@ -81,8 +81,6 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
             var allPermissions = new List<string>
             {
                 AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete,
-                AppPermissions.Review.Create, AppPermissions.Review.Read, AppPermissions.Review.Update,
-                AppPermissions.Review.Delete,
                 AppPermissions.UserProfile.Create, AppPermissions.UserProfile.Read, AppPermissions.UserProfile.Update,
                 AppPermissions.UserProfile.Activate, AppPermissions.UserProfile.Deactivate
             };
@@ -109,9 +107,7 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
 
         var userIdsToClear = new[]
         {
-            DefaultUserId,
-            TestCommon.TestConstants.Constants.Review.AuthorId,
-            TestCommon.TestConstants.Constants.Review.TargetUserId
+            DefaultUserId
         };
 
         foreach (var userId in userIdsToClear)
@@ -128,8 +124,6 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
         var allPermissions = new List<string>
         {
             AppPermissions.User.Create, AppPermissions.User.Read, AppPermissions.User.Delete,
-            AppPermissions.Review.Create, AppPermissions.Review.Read, AppPermissions.Review.Update,
-            AppPermissions.Review.Delete,
             AppPermissions.UserProfile.Create, AppPermissions.UserProfile.Read, AppPermissions.UserProfile.Update,
             AppPermissions.UserProfile.Activate, AppPermissions.UserProfile.Deactivate
         };
@@ -153,9 +147,6 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
         var effectiveRoles = roles ?? [AppRoles.Seller, AppRoles.Registered];
         var effectivePermissions = permissions ??
         [
-            AppPermissions.Review.Create,
-            AppPermissions.Review.Update,
-            AppPermissions.Review.Delete,
             AppPermissions.UserProfile.Update
         ];
 

@@ -1,5 +1,4 @@
 using InnoShop.UserManagement.Application.Common.Interfaces;
-using InnoShop.UserManagement.Domain.ReviewAggregate;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents;
 using InnoShop.UserManagement.Infrastructure.Middleware;
@@ -22,7 +21,6 @@ public class UserManagementDbContext(
     : DbContext(options), IUnitOfWork
 {
     public DbSet<User> Users { get; set; } = null!;
-    public DbSet<Review> Reviews { get; set; } = null!;
     // public DbSet<Product> Products { get; set; } = null!;
     public DbSet<OutboxIntegrationEvent> OutboxIntegrationEvents { get; set; } = null!;
 

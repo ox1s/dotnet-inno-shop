@@ -19,10 +19,6 @@ public class PermissionConfiguration : IEntityTypeConfiguration<Permission>
             Permission.UserProfileUpdate,
             Permission.UserProfileRead,
             Permission.UserProfileActivate,
-            Permission.UserProfileDeactivate,
-            Permission.ReviewCreate,
-            Permission.ReviewRead,
-            Permission.ReviewDelete,
-            Permission.ReviewUpdate);
+            Permission.UserProfileDeactivate);
     }
 }

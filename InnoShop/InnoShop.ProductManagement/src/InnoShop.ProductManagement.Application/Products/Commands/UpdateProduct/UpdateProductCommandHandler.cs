@@ -20,7 +20,7 @@ public class UpdateProductCommandHandler(
 
         var currentUser = currentUserProvider.GetCurrentUser();
 
-        if (product.SellerId != currentUser.Id)return ProductErrors.Forbidden;
+        if (product.SellerId != currentUser.Id) return ProductErrors.Forbidden;
 
         var priceResult = Price.Create(command.Price);
         if (priceResult.IsError) return priceResult.Errors;
@@ -39,8 +39,7 @@ public class UpdateProductCommandHandler(
             product.SellerId,
             new SellerInfoResponse(
                 product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl,
-                product.SellerInfo.Rating),
+                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

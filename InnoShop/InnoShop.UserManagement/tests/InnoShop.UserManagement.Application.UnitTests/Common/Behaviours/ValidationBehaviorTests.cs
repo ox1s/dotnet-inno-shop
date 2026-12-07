@@ -4,68 +4,59 @@ using FluentValidation;
 using FluentValidation.Results;
 using MediatR;
 using NSubstitute;
+using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
 using InnoShop.UserManagement.Application.Common.Behaviours;
-using InnoShop.UserManagement.Application.Reviews.Commands.CreateReview;
-using InnoShop.UserManagement.TestCommon.ReviewAggregate;
-using InnoShop.UserManagement.Contracts.Reviews;
+using InnoShop.UserManagement.TestCommon.UserAggregate;
 
 
 namespace InnoShop.UserManagement.Application.UnitTests.Common.Behaviours;
 
 public class ValidationBehaviorTests
 {
-    private readonly ValidationBehavior<CreateReviewCommand, ErrorOr<ReviewResponse>> _validationBehavior;
-    private readonly IValidator<CreateReviewCommand> _mockValidator;
-    private readonly RequestHandlerDelegate<ErrorOr<ReviewResponse>> _mockNextBehavior;
+    private readonly ValidationBehavior<ForgotPasswordCommand, ErrorOr<Success>> _validationBehavior;
+    private readonly IValidator<ForgotPasswordCommand> _mockValidator;
+    private readonly RequestHandlerDelegate<ErrorOr<Success>> _mockNextBehavior;
 
     public ValidationBehaviorTests()
     {
-        _mockValidator = Substitute.For<IValidator<CreateReviewCommand>>();
-        _mockNextBehavior = Substitute.For<RequestHandlerDelegate<ErrorOr<ReviewResponse>>>();
-        _validationBehavior = new ValidationBehavior<CreateReviewCommand, ErrorOr<ReviewResponse>>(_mockValidator);
+        _mockValidator = Substitute.For<IValidator<ForgotPasswordCommand>>();
+        _mockNextBehavior = Substitute.For<RequestHandlerDelegate<ErrorOr<Success>>>();
+        _validationBehavior = new ValidationBehavior<ForgotPasswordCommand, ErrorOr<Success>>(_mockValidator);
     }
 
     [Fact]
     public async Task InvokeBehavior_WhenValidatorResultIsValid_ShouldInvokeNextBehavior()
     {
         // Arrange
-        var createReviewRequest = ReviewCommandFactory.CreateCreateReviewCommand();
-        var reviewResponse = new ReviewResponse(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            5,
-            "Test comment",
-            DateTime.UtcNow,
-            DateTime.UtcNow);
+        var command = UserCommandFactory.CreateForgotPasswordCommand();
 
         _mockValidator
-            .ValidateAsync(createReviewRequest, Arg.Any<CancellationToken>())
+            .ValidateAsync(command, Arg.Any<CancellationToken>())
             .Returns(new ValidationResult());
 
-        _mockNextBehavior.Invoke().Returns((ErrorOr<ReviewResponse>)reviewResponse);
+        _mockNextBehavior.Invoke().Returns(Result.Success);
 
         // Act
-        var result = await _validationBehavior.Handle(createReviewRequest, _mockNextBehavior, default);
+        var result = await _validationBehavior.Handle(command, _mockNextBehavior, default);
 
         // Assert
         result.IsError.Should().BeFalse();
-        result.Value.Should().BeEquivalentTo(reviewResponse);
+        result.Value.Should().BeEquivalentTo(Result.Success);
     }
 
     [Fact]
     public async Task InvokeBehavior_WhenValidatorResultIsNotValid_ShouldReturnListOfErrors()
     {
         // Arrange
-        var createReviewRequest = ReviewCommandFactory.CreateCreateReviewCommand();
+        var command = UserCommandFactory.CreateForgotPasswordCommand();
         List<ValidationFailure> validationFailures = [new(propertyName: "бяка", errorMessage: "бяка случилась")];
 
         _mockValidator
-            .ValidateAsync(createReviewRequest, Arg.Any<CancellationToken>())
+            .ValidateAsync(command, Arg.Any<CancellationToken>())
             .Returns(new ValidationResult(validationFailures));
 
         // Act
-        var result = await _validationBehavior.Handle(createReviewRequest, _mockNextBehavior, default);
+        var result = await _validationBehavior.Handle(command, _mockNextBehavior, default);
 
         // Assert
         result.IsError.Should().BeTrue();
@@ -76,26 +67,17 @@ public class ValidationBehaviorTests
     public async Task InvokeBehavior_WhenValidatorIsNull_ShouldInvokeNextBehavior()
     {
         // Arrange
-        var behaviorWithoutValidator = new ValidationBehavior<CreateReviewCommand, ErrorOr<ReviewResponse>>(validator: null);
+        var behaviorWithoutValidator = new ValidationBehavior<ForgotPasswordCommand, ErrorOr<Success>>(validator: null);
 
-        var createReviewRequest = ReviewCommandFactory.CreateCreateReviewCommand();
-        var reviewResponse = new ReviewResponse(
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            Guid.NewGuid(),
-            5,
-            "Test comment",
-            DateTime.UtcNow,
-            DateTime.UtcNow);
+        var command = UserCommandFactory.CreateForgotPasswordCommand();
 
-        _mockNextBehavior.Invoke().Returns((ErrorOr<ReviewResponse>)reviewResponse);
+        _mockNextBehavior.Invoke().Returns(Result.Success);
 
         // Act
-        var result = await behaviorWithoutValidator.Handle(createReviewRequest, _mockNextBehavior, default);
+        var result = await behaviorWithoutValidator.Handle(command, _mockNextBehavior, default);
 
         // Assert
         result.IsError.Should().BeFalse();
         await _mockNextBehavior.Received(1).Invoke();
     }
 }
-

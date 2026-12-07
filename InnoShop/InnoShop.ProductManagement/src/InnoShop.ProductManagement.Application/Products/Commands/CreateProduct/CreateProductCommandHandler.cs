@@ -20,7 +20,7 @@ public class CreateProductCommandHandler(
 
         var sellerSnapshotResult = await userGateway.GetSellerSnapshotAsync(sellerId, cancellationToken);
         if (sellerSnapshotResult.IsError) return sellerSnapshotResult.Errors;
-    
+
         var priceResult = Price.Create(command.Price);
         if (priceResult.IsError) return priceResult.Errors;
 
@@ -52,8 +52,7 @@ public class CreateProductCommandHandler(
             product.SellerId,
             new SellerInfoResponse(
                 product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl,
-                product.SellerInfo.Rating),
+                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

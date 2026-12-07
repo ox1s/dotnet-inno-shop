@@ -12,7 +12,7 @@ public class GetProductQueryHandler(IProductsRepository productsRepository)
     public async Task<ErrorOr<ProductResponse>> Handle(GetProductQuery query, CancellationToken cancellationToken)
     {
         var product = await productsRepository.GetByIdAsync(query.Id, cancellationToken);
-        
+
         if (product is null) return ProductErrors.NotFound;
 
         return new ProductResponse(
@@ -23,8 +23,7 @@ public class GetProductQueryHandler(IProductsRepository productsRepository)
             product.SellerId,
             new SellerInfoResponse(
                 product.SellerInfo.FullName,
-                product.SellerInfo.AvatarUrl,
-                product.SellerInfo.Rating),
+                product.SellerInfo.AvatarUrl),
             product.Images.Select(i => i.Url).ToList(),
             product.CreatedAt,
             product.UpdatedAt,

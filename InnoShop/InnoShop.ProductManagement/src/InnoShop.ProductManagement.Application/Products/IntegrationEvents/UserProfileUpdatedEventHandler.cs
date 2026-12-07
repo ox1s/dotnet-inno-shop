@@ -14,18 +14,17 @@ public class UserProfileUpdatedEventHandler(
     public async Task Handle(UserProfileUpdatedIntegrationEvent notification, CancellationToken cancellationToken)
     {
         var products = await productsRepository.GetBySellerIdAsync(notification.UserId, cancellationToken, ignoreQueryFilters: true);
-        
+
         var sellerInfo = new SellerSnapshot(
             FullName: $"{notification.FirstName} {notification.LastName}",
-            AvatarUrl: notification.AvatarUrl ?? string.Empty,
-            Rating: notification.Rating);
-        
+            AvatarUrl: notification.AvatarUrl ?? string.Empty);
+
         foreach (var product in products)
         {
             product.UpdateSellerInfo(sellerInfo);
             await productsRepository.UpdateAsync(product, cancellationToken);
         }
-        
+
         await unitOfWork.CommitChangesAsync(cancellationToken);
     }
 }

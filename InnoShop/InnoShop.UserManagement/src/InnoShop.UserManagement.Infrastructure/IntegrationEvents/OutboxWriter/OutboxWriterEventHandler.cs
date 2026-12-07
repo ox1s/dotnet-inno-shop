@@ -58,8 +58,7 @@ public class OutboxWriterEventHandler
             UserId: notification.User.Id,
             FirstName: notification.User.UserProfile.FirstName.Value,
             LastName: notification.User.UserProfile.LastName.Value,
-            AvatarUrl: notification.User.UserProfile.AvatarUrl?.Value,
-            Rating: notification.User.AverageRating);
+            AvatarUrl: notification.User.UserProfile.AvatarUrl?.Value);
 
         await AddOutboxIntegrationEventAsync(integrationEvent, cancellationToken);
     }

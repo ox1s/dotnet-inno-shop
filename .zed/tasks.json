@@ -1,0 +1,41 @@
+// Run with `task: spawn` from the command palette; rerun the last one with `task: rerun`.
+[
+  {
+    "label": "dotnet: build",
+    "command": "dotnet build InnoShop.slnx",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
+    "save": "all"
+  },
+  {
+    "label": "dotnet: test all",
+    "command": "dotnet test InnoShop.slnx",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
+    "save": "all"
+  },
+  {
+    // Runs the tests whose class name matches the open file, e.g. BatteryHealthTests.cs.
+    "label": "dotnet: test current file",
+    "command": "dotnet test InnoShop.slnx --filter FullyQualifiedName~$ZED_STEM",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
+    "save": "all"
+  },
+  {
+    "label": "dotnet: format",
+    "command": "dotnet format InnoShop.slnx",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
+    "save": "all"
+  },
+  {
+    // Foreground run with the dashboard link; Ctrl+C stops everything.
+    "label": "aspire: run",
+    "command": "aspire run",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
+    "use_new_terminal": true,
+    "save": "all"
+  },
+  {
+    "label": "aspire: stop",
+    "command": "aspire stop",
+    "cwd": "$ZED_WORKTREE_ROOT/InnoShop"
+  }
+]

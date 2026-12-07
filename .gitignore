@@ -60,3 +60,4 @@ nunit-*.xml
 .kiro/
 .cursor/
 .fake
+node_modules/

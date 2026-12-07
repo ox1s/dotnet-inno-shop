@@ -1,0 +1,56 @@
+{
+  "languages": {
+    "CSharp": {
+      "language_servers": [
+        "roslyn",
+        "!omnisharp",
+        "!csharp-ls",
+        "..."
+      ],
+      "format_on_save": "on",
+      "tab_size": 4,
+      // Sort usings and drop unused ones whenever the file is formatted.
+      "code_actions_on_format": {
+        "source.organizeImports": true
+      }
+    }
+  },
+  "lsp": {
+    "roslyn": {
+      "settings": {
+        "csharp|background_analysis": {
+          "dotnet_analyzer_diagnostics_scope": "fullSolution",
+          "dotnet_compiler_diagnostics_scope": "fullSolution"
+        },
+        "csharp|projects": {
+          "dotnet_enable_automatic_restore": true
+        },
+        "csharp|code_lens": {
+          "dotnet_enable_references_code_lens": true,
+          // "Run Test | Debug Test" above [Fact] and [Theory].
+          "dotnet_enable_tests_code_lens": true
+        },
+        "csharp|completion": {
+          "dotnet_show_completion_items_from_unimported_namespaces": true
+        },
+        "csharp|code_style.formatting.indentation_and_spacing": {
+          "indent_size": 4,
+          "indent_style": "space"
+        },
+        "csharp|code_style.formatting.new_line": {
+          "insert_final_newline": true
+        },
+        "csharp|inlay_hints": {
+          "csharp_enable_inlay_hints_for_implicit_variable_types": true,
+          "csharp_enable_inlay_hints_for_lambda_parameter_types": true,
+          "dotnet_enable_inlay_hints_for_parameters": true
+        }
+      }
+    }
+  },
+  // Inlay hints are off in Zed by default; Roslyn's hints above need this.
+  // Toggle at any time with `editor: toggle inlay hints`.
+  "inlay_hints": {
+    "enabled": true
+  }
+}

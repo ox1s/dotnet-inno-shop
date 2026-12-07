@@ -16,22 +16,22 @@ var sql = builder.AddSqlServer("sql")
 var usersDatabase = sql.AddDatabase("innoshop-users");
 var productsDatabase = sql.AddDatabase("innoshop-products");
 
-var minio = builder.AddMinioContainer("minio")
+var blobStorage = builder.AddRustFs("blob-storage")
     .WithDataVolume()
     .WithLifetime(ContainerLifetime.Persistent);
 
 var mailpit = builder.AddMailPit("mailpit");
 
-var productsApi = builder.AddProject<Projects.InnoShop_ProductManagement_Api>("products-api")
+var productsApi = builder.AddDotnetProject("products-api", "../InnoShop.ProductManagement/src/InnoShop.ProductManagement.Api/InnoShop.ProductManagement.Api.csproj")
     .WithReference(rabbit)
     .WithReference(productsDatabase)
     .WaitFor(productsDatabase);
 
-builder.AddProject<Projects.InnoShop_UserManagement_Api>("users-api")
+builder.AddDotnetProject("users-api", "../InnoShop.UserManagement/src/InnoShop.UserManagement.Api/InnoShop.UserManagement.Api.csproj")
     .WithExternalHttpEndpoints()
 
     .WithReference(rabbit)
-    .WithReference(minio)
+    .WithReference(blobStorage)
     .WithReference(cache)
     .WithReference(mailpit)
 

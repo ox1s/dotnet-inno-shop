@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Imported automatically by every project under this folder, before the
+    project body. A project can still override any of these values.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

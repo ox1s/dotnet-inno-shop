@@ -1,5 +1,6 @@
-﻿using ErrorOr;
+using ErrorOr;
 using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Application.Common.Models;
 using InnoShop.UserManagement.Application.Common.Security;
 
 namespace InnoShop.UserManagement.Infrastructure.Security.PolicyEnforcer;

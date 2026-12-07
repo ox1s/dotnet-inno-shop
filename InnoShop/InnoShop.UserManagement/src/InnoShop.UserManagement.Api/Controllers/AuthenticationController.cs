@@ -1,16 +1,14 @@
 using ErrorOr;
-using MediatR;
-
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-
+using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
 using InnoShop.UserManagement.Application.Authentication.Commands.Register;
+using InnoShop.UserManagement.Application.Authentication.Commands.ResetPassword;
+using InnoShop.UserManagement.Application.Authentication.Commands.VerifyEmail;
 using InnoShop.UserManagement.Application.Authentication.Common;
 using InnoShop.UserManagement.Application.Authentication.Queries.Login;
 using InnoShop.UserManagement.Contracts.Authentication;
-using InnoShop.UserManagement.Application.Authentication.Commands.VerifyEmail;
-using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
-using InnoShop.UserManagement.Application.Authentication.Commands.ResetPassword;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace InnoShop.UserManagement.Api.Controllers;
 

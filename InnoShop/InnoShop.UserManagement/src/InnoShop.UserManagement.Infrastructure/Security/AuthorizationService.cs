@@ -1,12 +1,11 @@
+using System.Text.Json;
+using ErrorOr;
 using InnoShop.UserManagement.Application.Common.Interfaces;
-using InnoShop.UserManagement.Domain.UserAggregate;
+using InnoShop.UserManagement.Application.Common.Security;
 using InnoShop.UserManagement.Infrastructure.Persistence;
 using InnoShop.UserManagement.Infrastructure.Security.PolicyEnforcer;
-using ErrorOr;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Distributed;
-using System.Text.Json;
-using InnoShop.UserManagement.Application.Common.Security;
 
 namespace InnoShop.UserManagement.Infrastructure.Security;
 
@@ -26,7 +25,6 @@ public class AuthorizationService(
         {
             return JsonSerializer.Deserialize<HashSet<string>>(cachedPermissions)!;
         }
-
 
         var permissions = await dbContext.Users
             .AsNoTracking()
@@ -97,7 +95,10 @@ public class AuthorizationService(
         foreach (var policy in requiredPolicies)
         {
             var result = policyEnforcer.Authorize(request, currentUser, policy);
-            if (result.IsError) return result.Errors;
+            if (result.IsError)
+            {
+                return result.Errors;
+            }
         }
 
         return Result.Success;

@@ -14,7 +14,10 @@ public class GetUserQueryHandler(
     {
         var user = await usersRepository.GetByIdAsync(query.UserId, cancellationToken);
 
-        if (user is null) return UserErrors.UserNotFound;
+        if (user is null)
+        {
+            return UserErrors.UserNotFound;
+        }
 
         return new UserResponse(
             user.Id,

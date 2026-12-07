@@ -1,10 +1,9 @@
 using ErrorOr;
-using MediatR;
-
+using InnoShop.UserManagement.Application.Authentication.Common;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Domain.Common.Interfaces;
 using InnoShop.UserManagement.Domain.UserAggregate;
-using InnoShop.UserManagement.Application.Authentication.Common;
+using MediatR;
 
 namespace InnoShop.UserManagement.Application.Authentication.Queries.Login;
 
@@ -22,6 +21,7 @@ public class LoginQueryHandler
         {
             return emailResult.Errors;
         }
+
         var email = emailResult.Value;
 
         var user = await usersRepository.GetByEmailAsync(email, cancellationToken);
@@ -30,5 +30,4 @@ public class LoginQueryHandler
                     ? AuthenticationErrors.InvalidCredentials
                     : new AuthenticationResult(user, jwtTokenGenerator.GenerateToken(user));
     }
-
 }

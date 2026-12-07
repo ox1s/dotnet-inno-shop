@@ -6,8 +6,6 @@ using InnoShop.ProductManagement.Infrastructure.Persistence.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
-using MediatR;
 
 namespace InnoShop.ProductManagement.Infrastructure;
 

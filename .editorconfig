@@ -136,3 +136,12 @@ dotnet_naming_rule.interfaces_start_with_i.severity = warning
 dotnet_naming_symbols.interfaces.applicable_kinds = interface
 dotnet_naming_style.prefix_i.required_prefix = I
 dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+# EF Core migrations are generated: no style warnings, and dotnet format leaves them alone.
+[**/Migrations/*.cs]
+generated_code = true
+
+# Aspire's AddServiceDefaults() lives in Microsoft.Extensions.Hosting on purpose,
+# so callers need no extra using.
+[InnoShop/InnoShop.ServiceDefaults/Extensions.cs]
+dotnet_diagnostic.IDE0130.severity = none

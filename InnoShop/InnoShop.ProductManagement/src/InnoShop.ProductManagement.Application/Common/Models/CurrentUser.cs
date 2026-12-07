@@ -1,4 +1,4 @@
-namespace InnoShop.ProductManagement.Application.Common.Interfaces;
+namespace InnoShop.ProductManagement.Application.Common.Models;
 
 public record CurrentUser(
     Guid Id,

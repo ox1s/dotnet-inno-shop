@@ -1,6 +1,6 @@
 using InnoShop.SharedKernel.Common.Interfaces;
 
-namespace InnoShop.UserManagement.TestCommon.TestUtils.Services;
+namespace TestCommon.TestUtils.Services;
 
 public class TestDateTimeProvider : IDateTimeProvider
 {

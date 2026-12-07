@@ -2,9 +2,9 @@ using FluentAssertions;
 using InnoShop.UserManagement.Application.SubcutaneousTests.Common;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using InnoShop.UserManagement.Infrastructure.Persistence;
-using InnoShop.UserManagement.TestCommon.UserAggregate;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using TestCommon.UserAggregate;
 
 namespace InnoShop.UserManagement.Application.SubcutaneousTests.Users.Commands;
 
@@ -22,7 +22,6 @@ public class CreateUserTests(MediatorFactory mediatorFactory)
 
         dbContext.AttachRange(Role.List);
         // --------------------------------------------------------------------------------
-
 
         var command = UserCommandFactory.CreateCreateUserCommand(
             email: "newuser@test.com",

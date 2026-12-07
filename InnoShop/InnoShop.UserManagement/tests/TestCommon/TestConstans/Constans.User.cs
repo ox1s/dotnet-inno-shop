@@ -1,8 +1,7 @@
-using InnoShop.UserManagement.Domain.UserAggregate;
-using InnoShop.SharedKernel.Security.Permissions;
 using InnoShop.SharedKernel.Security.Roles;
+using InnoShop.UserManagement.Domain.UserAggregate;
 
-namespace InnoShop.UserManagement.TestCommon.TestConstants;
+namespace TestCommon.TestConstans;
 
 public static partial class Constants
 {
@@ -17,5 +16,4 @@ public static partial class Constants
             AppRoles.Registered
         ];
     }
-
 }

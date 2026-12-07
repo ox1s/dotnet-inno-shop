@@ -2,12 +2,11 @@ using ErrorOr;
 using FluentAssertions;
 using FluentValidation;
 using FluentValidation.Results;
-using MediatR;
-using NSubstitute;
 using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
 using InnoShop.UserManagement.Application.Common.Behaviours;
-using InnoShop.UserManagement.TestCommon.UserAggregate;
-
+using MediatR;
+using NSubstitute;
+using TestCommon.UserAggregate;
 
 namespace InnoShop.UserManagement.Application.UnitTests.Common.Behaviours;
 

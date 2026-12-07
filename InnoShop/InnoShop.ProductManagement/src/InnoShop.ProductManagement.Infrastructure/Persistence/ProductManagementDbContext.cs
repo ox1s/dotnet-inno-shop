@@ -1,3 +1,4 @@
+using System.Reflection;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
 using InnoShop.ProductManagement.Domain.CategoryAggregate;
 using InnoShop.ProductManagement.Domain.ProductAggregate;
@@ -5,16 +6,13 @@ using InnoShop.ProductManagement.Domain.WishlistAggregate;
 using InnoShop.ProductManagement.Infrastructure.IntegrationEvents;
 using InnoShop.SharedKernel.Common;
 using MediatR;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Reflection;
 
 namespace InnoShop.ProductManagement.Infrastructure.Persistence;
 
 public class ProductManagementDbContext(
     DbContextOptions<ProductManagementDbContext> options,
-    IHttpContextAccessor httpContextAccessor,
     IPublisher publisher,
     ILogger<ProductManagementDbContext> logger)
     : DbContext(options), IUnitOfWork
@@ -42,7 +40,7 @@ public class ProductManagementDbContext(
 
             var result = await base.SaveChangesAsync(cancellationToken);
 
-            if (domainEvents.Any())
+            if (domainEvents.Count != 0)
             {
                 await PublishDomainEventsAsync(domainEvents);
             }

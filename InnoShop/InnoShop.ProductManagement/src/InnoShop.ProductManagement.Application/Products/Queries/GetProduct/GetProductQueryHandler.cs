@@ -13,7 +13,10 @@ public class GetProductQueryHandler(IProductsRepository productsRepository)
     {
         var product = await productsRepository.GetByIdAsync(query.Id, cancellationToken);
 
-        if (product is null) return ProductErrors.NotFound;
+        if (product is null)
+        {
+            return ProductErrors.NotFound;
+        }
 
         return new ProductResponse(
             product.Id,

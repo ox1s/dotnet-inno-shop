@@ -1,7 +1,6 @@
 using System.Text.Json.Serialization;
-using MediatR;
-
 using InnoShop.SharedKernel.IntegrationEvents.UserManagement;
+using MediatR;
 
 namespace InnoShop.SharedKernel.IntegrationEvents;
 

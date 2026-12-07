@@ -1,14 +1,10 @@
-﻿using InnoShop.SharedKernel.IntegrationEvents;
+using System.Text.Json;
+using InnoShop.SharedKernel.IntegrationEvents;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents.IntegrationEventsPublisher;
 using InnoShop.UserManagement.Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Text.Json;
-using Throw;
 
 namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.BackgroundServices;
 
@@ -58,7 +54,10 @@ public class PublishIntegrationEventsBackgroundService : BackgroundService
 
         _logger.LogInformation("Read a total of {NumEvents} outbox integration events", outboxIntegrationEvents.Count);
 
-        if (outboxIntegrationEvents.Count == 0) return;
+        if (outboxIntegrationEvents.Count == 0)
+        {
+            return;
+        }
 
         foreach (var outboxEvent in outboxIntegrationEvents)
         {
@@ -83,6 +82,7 @@ public class PublishIntegrationEventsBackgroundService : BackgroundService
                 break;
             }
         }
+
         await dbContext.CommitChangesAsync();
     }
 }

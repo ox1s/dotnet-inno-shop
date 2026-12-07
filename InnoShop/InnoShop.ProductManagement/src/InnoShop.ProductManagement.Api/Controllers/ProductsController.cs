@@ -1,5 +1,3 @@
-using ErrorOr;
-
 using InnoShop.ProductManagement.Application.Products.Commands.CreateProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.DeleteProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.UpdateProduct;
@@ -97,5 +95,4 @@ public class ProductsController(ISender mediator) : ApiController
             _ => NoContent(),
             Problem);
     }
-
 }

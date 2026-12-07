@@ -1,5 +1,6 @@
-﻿using InnoShop.UserManagement.Application.Common.Interfaces;
-using InnoShop.UserManagement.TestCommon.TestConstants;
+using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Application.Common.Models;
+using TestCommon.TestConstans;
 
 namespace TestCommon.Security;
 

@@ -1,11 +1,11 @@
-﻿using InnoShop.SharedKernel.IntegrationEvents;
+using System.Text;
+using System.Text.Json;
+using InnoShop.SharedKernel.IntegrationEvents;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents.Settings;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Exceptions;
-using System.Text;
-using System.Text.Json;
 
 namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.IntegrationEventsPublisher;
 

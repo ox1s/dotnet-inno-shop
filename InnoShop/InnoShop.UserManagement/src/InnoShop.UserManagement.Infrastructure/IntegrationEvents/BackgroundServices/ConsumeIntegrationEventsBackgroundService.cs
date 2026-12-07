@@ -1,4 +1,6 @@
-﻿using InnoShop.SharedKernel.IntegrationEvents;
+using System.Text;
+using System.Text.Json;
+using InnoShop.SharedKernel.IntegrationEvents;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents.Settings;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,9 +9,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-
-using System.Text;
-using System.Text.Json;
 
 namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.BackgroundServices;
 
@@ -21,7 +20,7 @@ public class ConsumeIntegrationEventsBackgroundService : BackgroundService
     private readonly MessageBrokerSettings _settings;
 
     private IChannel? _channel;
-    
+
     public ConsumeIntegrationEventsBackgroundService(
         ILogger<ConsumeIntegrationEventsBackgroundService> logger,
         IServiceScopeFactory serviceScopeFactory,
@@ -91,6 +90,7 @@ public class ConsumeIntegrationEventsBackgroundService : BackgroundService
                 {
                     await _channel.BasicAckAsync(eventArgs.DeliveryTag, multiple: false);
                 }
+
                 return;
             }
 

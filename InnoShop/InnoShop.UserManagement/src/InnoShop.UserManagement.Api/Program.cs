@@ -1,5 +1,5 @@
-using InnoShop.UserManagement.Api.Common.Interfaces;
 using InnoShop.UserManagement.Api.Exceptions;
+using InnoShop.UserManagement.Api.Services.CurrentUserProvider;
 using InnoShop.UserManagement.Application;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Infrastructure;
@@ -48,6 +48,7 @@ var app = builder.Build();
             dbContext.Database.EnsureCreated();
         }
     }
+
     app.UseExceptionHandler();
 
     if (app.Environment.IsDevelopment())

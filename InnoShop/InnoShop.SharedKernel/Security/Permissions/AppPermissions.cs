@@ -1,4 +1,4 @@
-﻿namespace InnoShop.SharedKernel.Security.Permissions;
+namespace InnoShop.SharedKernel.Security.Permissions;
 
 public static class AppPermissions
 {

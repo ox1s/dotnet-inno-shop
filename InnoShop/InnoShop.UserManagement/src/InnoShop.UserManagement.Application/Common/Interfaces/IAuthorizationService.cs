@@ -1,4 +1,4 @@
-﻿using ErrorOr;
+using ErrorOr;
 using InnoShop.UserManagement.Application.Common.Security;
 
 namespace InnoShop.UserManagement.Application.Common.Interfaces;

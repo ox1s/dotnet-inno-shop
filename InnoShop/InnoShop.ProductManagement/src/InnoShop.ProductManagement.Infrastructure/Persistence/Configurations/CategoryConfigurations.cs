@@ -1,6 +1,6 @@
+using InnoShop.ProductManagement.Domain.CategoryAggregate;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using InnoShop.ProductManagement.Domain.CategoryAggregate;
 
 namespace InnoShop.ProductManagement.Infrastructure.Persistence.Configurations;
 

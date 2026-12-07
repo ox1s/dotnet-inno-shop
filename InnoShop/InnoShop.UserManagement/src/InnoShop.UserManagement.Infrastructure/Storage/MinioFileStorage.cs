@@ -44,6 +44,7 @@ public class MinioFileStorage(
             logger.LogError(ex, $"Error uploading object '{objectName}'.");
             throw;
         }
+
         return objectName;
     }
 
@@ -65,7 +66,6 @@ public class MinioFileStorage(
             logger.LogError(ex, $"Error deleting object '{fileName}'.");
             throw;
         }
-
     }
 
     private async Task EnsureBucketExistsAsync(CancellationToken cancellationToken)
@@ -96,7 +96,6 @@ public class MinioFileStorage(
         {
             logger.LogInformation("Error occurred: " + e);
         }
-
     }
 
     public async Task<string> GetPresignedUrlForUploadAsync(string fileName, string contentType, CancellationToken cancellationToken = default)

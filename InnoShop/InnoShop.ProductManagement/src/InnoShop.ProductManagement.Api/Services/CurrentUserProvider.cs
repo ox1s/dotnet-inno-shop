@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
-using Microsoft.AspNetCore.Http;
+using InnoShop.ProductManagement.Application.Common.Models;
 using Throw;
 
 namespace InnoShop.ProductManagement.Api.Services;

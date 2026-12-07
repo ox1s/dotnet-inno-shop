@@ -2,18 +2,19 @@ using InnoShop.SharedKernel.Security.Permissions;
 using InnoShop.SharedKernel.Security.Roles;
 using InnoShop.UserManagement.Api;
 using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Application.Common.Models;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents.BackgroundServices;
 using InnoShop.UserManagement.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using NSubstitute;
 using RabbitMQ.Client;
-using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace InnoShop.UserManagement.Application.SubcutaneousTests.Common;
 
@@ -35,7 +36,6 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
         Environment.SetEnvironmentVariable("ConnectionStrings__innoshop-users", "DataSource=:memory:");
         Environment.SetEnvironmentVariable("ConnectionStrings__mailpit", "Endpoint=http://localhost:1025");
         Environment.SetEnvironmentVariable("ConnectionStrings__minio", "Endpoint=http://localhost:9000");
-
 
         builder.ConfigureTestServices(services =>
         {
@@ -76,7 +76,6 @@ public class MediatorFactory : WebApplicationFactory<IAssemblyMarker>, IAsyncLif
 
             services.RemoveAll<ICurrentUserProvider>();
             _currentUserProviderMock = Substitute.For<ICurrentUserProvider>();
-
 
             var allPermissions = new List<string>
             {

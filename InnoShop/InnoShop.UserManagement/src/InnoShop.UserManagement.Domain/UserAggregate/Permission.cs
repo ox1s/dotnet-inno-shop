@@ -1,4 +1,3 @@
-using Ardalis.SmartEnum;
 using InnoShop.SharedKernel.Security.Permissions;
 
 namespace InnoShop.UserManagement.Domain.UserAggregate;
@@ -17,7 +16,6 @@ public sealed class Permission
     public int Id { get; init; }
 
     public string Name { get; init; }
-
 
     public static IReadOnlyList<Permission> List =>
     [

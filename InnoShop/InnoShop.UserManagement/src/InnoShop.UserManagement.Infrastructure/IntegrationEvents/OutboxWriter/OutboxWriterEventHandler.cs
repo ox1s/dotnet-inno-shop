@@ -1,10 +1,9 @@
+using System.Text.Json;
 using InnoShop.SharedKernel.IntegrationEvents;
 using InnoShop.SharedKernel.IntegrationEvents.UserManagement;
 using InnoShop.UserManagement.Domain.UserAggregate.Events;
 using InnoShop.UserManagement.Infrastructure.Persistence;
 using MediatR;
-using System.Text.Json;
-using Throw;
 
 namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.OutboxWriter;
 
@@ -13,7 +12,6 @@ public class OutboxWriterEventHandler(UserManagementDbContext dbContext)
       INotificationHandler<PasswordResetRequestedEvent>
 {
     private readonly UserManagementDbContext _dbContext = dbContext;
-
 
     public async Task Handle(UserRegisteredEvent notification, CancellationToken cancellationToken)
     {

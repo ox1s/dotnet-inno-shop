@@ -12,6 +12,7 @@ public class UsersRepository(UserManagementDbContext dbContext) : IUsersReposito
         {
             dbContext.Attach(role);
         }
+
         await dbContext.Users.AddAsync(user, cancellationToken);
     }
 
@@ -48,5 +49,4 @@ public class UsersRepository(UserManagementDbContext dbContext) : IUsersReposito
 
         return Task.CompletedTask;
     }
-
 }

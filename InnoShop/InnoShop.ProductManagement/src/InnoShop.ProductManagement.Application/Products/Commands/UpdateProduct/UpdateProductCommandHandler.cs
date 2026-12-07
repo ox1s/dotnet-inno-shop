@@ -22,13 +22,22 @@ public class UpdateProductCommandHandler(
 
         var product = await productsRepository.GetByIdAsync(command.Id, cancellationToken);
 
-        if (product is null) return ProductErrors.NotFound;
+        if (product is null)
+        {
+            return ProductErrors.NotFound;
+        }
 
         var priceResult = Price.Create(command.Price);
-        if (priceResult.IsError) return priceResult.Errors;
+        if (priceResult.IsError)
+        {
+            return priceResult.Errors;
+        }
 
         var updateResult = product.Update(command.Title, command.Description, priceResult.Value);
-        if (updateResult.IsError) return updateResult.Errors;
+        if (updateResult.IsError)
+        {
+            return updateResult.Errors;
+        }
 
         await productsRepository.UpdateAsync(product, cancellationToken);
         await unitOfWork.CommitChangesAsync(cancellationToken);

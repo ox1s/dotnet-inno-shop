@@ -1,4 +1,4 @@
-﻿using InnoShop.SharedKernel.IntegrationEvents.UserManagement;
+using InnoShop.SharedKernel.IntegrationEvents.UserManagement;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using MediatR;
 

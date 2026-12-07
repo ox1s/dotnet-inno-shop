@@ -1,4 +1,4 @@
-﻿namespace InnoShop.UserManagement.Application.Common.Interfaces;
+namespace InnoShop.UserManagement.Application.Common.Interfaces;
 
 public interface IEmailVerificationLinkFactory
 {

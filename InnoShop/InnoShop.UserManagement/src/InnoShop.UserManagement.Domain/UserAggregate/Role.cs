@@ -1,4 +1,3 @@
-using Ardalis.SmartEnum;
 using InnoShop.SharedKernel.Security.Roles;
 
 namespace InnoShop.UserManagement.Domain.UserAggregate;
@@ -13,13 +12,11 @@ public sealed class Role
 
     public string Name { get; init; }
 
-
     private Role(int id, string name)
     {
         Id = id;
         Name = name;
     }
-
 
     public ICollection<Permission> Permissions { get; init; } = new List<Permission>();
 

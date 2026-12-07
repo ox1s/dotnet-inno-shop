@@ -3,10 +3,10 @@ using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword
 using InnoShop.UserManagement.Application.SubcutaneousTests.Common;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using InnoShop.UserManagement.Infrastructure.Persistence;
-using InnoShop.UserManagement.TestCommon.UserAggregate;
 using MediatR;
 using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.DependencyInjection;
+using TestCommon.UserAggregate;
 
 namespace InnoShop.UserManagement.Application.SubcutaneousTests.Authentication.Commands;
 
@@ -35,7 +35,7 @@ public class ForgotPasswordTests(MediatorFactory mediatorFactory)
 
         // Assert
         result.IsError.Should().BeFalse();
-        
+
         var updatedUser = await dbContext.Users.FindAsync(user.Id);
         updatedUser.Should().NotBeNull();
         updatedUser!.PasswordResetToken.Should().NotBeNull();
@@ -81,9 +81,9 @@ public class ForgotPasswordTests(MediatorFactory mediatorFactory)
 
         // Set rate limit to 3 attempts
         var cacheKey = $"reset-password-limit:ratelimit@example.com";
-        await cache.SetStringAsync(cacheKey, "3", new DistributedCacheEntryOptions 
-        { 
-            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1) 
+        await cache.SetStringAsync(cacheKey, "3", new DistributedCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1)
         });
 
         // Act

@@ -10,11 +10,11 @@ public abstract class Entity
         {
             return false;
         }
+
         return otherAsEntity.Id == Id;
     }
 
     protected Entity(Guid id) => Id = id;
     public override int GetHashCode() => Id.GetHashCode();
     protected Entity() { }
-
 }

@@ -1,46 +1,61 @@
 <Solution>
   <Configurations>
-    <Platform Name="Any CPU" />
-    <Platform Name="x64" />
-    <Platform Name="x86" />
+    <Platform Name="Any CPU"/>
+    <Platform Name="x64"/>
+    <Platform Name="x86"/>
   </Configurations>
-  <Folder Name="/InnoShop.ProductManagement/" />
+  <Folder Name="/InnoShop.ProductManagement/"/>
   <Folder Name="/InnoShop.ProductManagement/src/">
-    <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Api/InnoShop.ProductManagement.Api.csproj" />
-    <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Application/InnoShop.ProductManagement.Application.csproj" />
-    <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Contracts/InnoShop.ProductManagement.Contracts.csproj" />
-    <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Domain/InnoShop.ProductManagement.Domain.csproj" />
-    <Project Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Infrastructure/InnoShop.ProductManagement.Infrastructure.csproj" />
+    <Project
+      Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Api/InnoShop.ProductManagement.Api.csproj"/>
+    <Project
+      Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Application/InnoShop.ProductManagement.Application.csproj"/>
+    <Project
+      Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Contracts/InnoShop.ProductManagement.Contracts.csproj"/>
+    <Project
+      Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Domain/InnoShop.ProductManagement.Domain.csproj"/>
+    <Project
+      Path="InnoShop.ProductManagement/src/InnoShop.ProductManagement.Infrastructure/InnoShop.ProductManagement.Infrastructure.csproj"/>
   </Folder>
   <Folder Name="/InnoShop.ProductManagement/tests/">
-    <Project Path="InnoShop.ProductManagement/tests/InnoShop.ProductManagement.Application.UnitTests/InnoShop.ProductManagement.Application.UnitTests.csproj" />
+    <Project
+      Path="InnoShop.ProductManagement/tests/InnoShop.ProductManagement.Application.UnitTests/InnoShop.ProductManagement.Application.UnitTests.csproj"/>
+    <Project
+      Path="InnoShop.ProductManagement/tests/InnoShop.ProductManagement.Domain.UnitTests/InnoShop.ProductManagement.Domain.UnitTests.csproj"/>
   </Folder>
   <Folder Name="/InnoShop.UserManagement/">
-    <File Path="InnoShop.UserManagement/request/Authentication/ForgotPassword.http" />
-    <File Path="InnoShop.UserManagement/request/Authentication/Login.http" />
-    <File Path="InnoShop.UserManagement/request/Authentication/Register.http" />
-    <File Path="InnoShop.UserManagement/request/Authentication/VerifyEmail.http" />
-    <File Path="InnoShop.UserManagement/request/Reviews/Reviews.http" />
-    <File Path="InnoShop.UserManagement/request/Users/Users.http" />
+    <File Path="InnoShop.UserManagement/request/Authentication/ForgotPassword.http"/>
+    <File Path="InnoShop.UserManagement/request/Authentication/Login.http"/>
+    <File Path="InnoShop.UserManagement/request/Authentication/Register.http"/>
+    <File Path="InnoShop.UserManagement/request/Authentication/VerifyEmail.http"/>
+    <File Path="InnoShop.UserManagement/request/Users/Users.http"/>
   </Folder>
   <Folder Name="/InnoShop.UserManagement/src/">
-    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Api/InnoShop.UserManagement.Api.csproj" />
-    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Application/InnoShop.UserManagement.Application.csproj" />
-    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Contracts/InnoShop.UserManagement.Contracts.csproj" />
-    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Domain/InnoShop.UserManagement.Domain.csproj" />
-    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Infrastructure/InnoShop.UserManagement.Infrastructure.csproj" />
+    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Api/InnoShop.UserManagement.Api.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Application/InnoShop.UserManagement.Application.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Contracts/InnoShop.UserManagement.Contracts.csproj"/>
+    <Project Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Domain/InnoShop.UserManagement.Domain.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/src/InnoShop.UserManagement.Infrastructure/InnoShop.UserManagement.Infrastructure.csproj"/>
   </Folder>
   <Folder Name="/InnoShop.UserManagement/tests/">
-    <Project Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Api.IntegrationTests/InnoShop.UserManagement.Api.IntegrationTests.csproj" />
-    <Project Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Application.SubcutaneousTests/InnoShop.UserManagement.Application.SubcutaneousTests.csproj" />
-    <Project Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Application.UnitTests/InnoShop.UserManagement.Application.UnitTests.csproj" />
-    <Project Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Domain.UnitTests/InnoShop.UserManagement.Domain.UnitTests.csproj" />
-    <Project Path="InnoShop.UserManagement/tests/TestCommon/TestCommon.csproj" />
+    <Project
+      Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Api.IntegrationTests/InnoShop.UserManagement.Api.IntegrationTests.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Application.SubcutaneousTests/InnoShop.UserManagement.Application.SubcutaneousTests.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Application.UnitTests/InnoShop.UserManagement.Application.UnitTests.csproj"/>
+    <Project
+      Path="InnoShop.UserManagement/tests/InnoShop.UserManagement.Domain.UnitTests/InnoShop.UserManagement.Domain.UnitTests.csproj"/>
+    <Project Path="InnoShop.UserManagement/tests/TestCommon/TestCommon.csproj"/>
   </Folder>
   <Folder Name="/Solution items/">
-    <File Path="Directory.Packages.props" />
+    <File Path="Directory.Packages.props"/>
+    <File Path="Directory.Build.props"/>
   </Folder>
-  <Project Path="InnoShop.AppHost/InnoShop.AppHost.csproj" />
-  <Project Path="InnoShop.ServiceDefaults/InnoShop.ServiceDefaults.csproj" />
-  <Project Path="InnoShop.SharedKernel/InnoShop.SharedKernel.csproj" />
+  <Project Path="InnoShop.AppHost/InnoShop.AppHost.csproj"/>
+  <Project Path="InnoShop.ServiceDefaults/InnoShop.ServiceDefaults.csproj"/>
+  <Project Path="InnoShop.SharedKernel/InnoShop.SharedKernel.csproj"/>
 </Solution>

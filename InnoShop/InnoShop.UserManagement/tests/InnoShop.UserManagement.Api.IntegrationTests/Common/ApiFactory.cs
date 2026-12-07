@@ -1,4 +1,3 @@
-using InnoShop.UserManagement.Api;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents.BackgroundServices;
 using InnoShop.UserManagement.Infrastructure.Persistence;
@@ -8,9 +7,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Caching.Distributed;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.Hosting;
 using NSubstitute;
 using RabbitMQ.Client;
 

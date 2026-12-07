@@ -1,5 +1,4 @@
 using ErrorOr;
-using InnoShop.SharedKernel.Common;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using MediatR;
@@ -10,13 +9,16 @@ namespace InnoShop.UserManagement.Application.Authentication.Commands.ForgotPass
 public class ForgotPasswordCommandHandler(
     IUsersRepository usersRepository,
     IUnitOfWork unitOfWork,
-    IDistributedCache cache) 
+    IDistributedCache cache)
     : IRequestHandler<ForgotPasswordCommand, ErrorOr<Success>>
 {
     public async Task<ErrorOr<Success>> Handle(ForgotPasswordCommand request, CancellationToken cancellationToken)
     {
         var emailResult = Email.Create(request.Email);
-        if (emailResult.IsError) return emailResult.Errors;
+        if (emailResult.IsError)
+        {
+            return emailResult.Errors;
+        }
 
         var cacheKey = $"reset-password-limit:{request.Email}";
         var attemptsStr = await cache.GetStringAsync(cacheKey, cancellationToken);
@@ -27,7 +29,10 @@ public class ForgotPasswordCommandHandler(
         }
 
         var user = await usersRepository.GetByEmailAsync(emailResult.Value, cancellationToken);
-        if (user is null) return Result.Success;
+        if (user is null)
+        {
+            return Result.Success;
+        }
 
         user.RequestPasswordReset();
         await usersRepository.UpdateAsync(user, cancellationToken);

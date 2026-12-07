@@ -36,6 +36,4 @@ internal sealed class GlobalExceptionHandler(
             }
         );
     }
-
-
 }

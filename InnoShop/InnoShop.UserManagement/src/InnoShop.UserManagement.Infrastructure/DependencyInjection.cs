@@ -1,3 +1,4 @@
+using System.Net.Mail;
 using InnoShop.SharedKernel.Common.Interfaces;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Domain.Common.Interfaces;
@@ -14,16 +15,13 @@ using InnoShop.UserManagement.Infrastructure.Security.TokenGenerator;
 using InnoShop.UserManagement.Infrastructure.Security.TokenValidation;
 using InnoShop.UserManagement.Infrastructure.Services;
 using InnoShop.UserManagement.Infrastructure.Storage;
-
+using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System.Net.Mail;
 using Throw;
 using ICustomAuthorizationService = InnoShop.UserManagement.Application.Common.Interfaces.IAuthorizationService;
-using MediatR;
-
 
 namespace InnoShop.UserManagement.Infrastructure;
 
@@ -102,7 +100,7 @@ public static class DependencyInjection
     public static IServiceCollection AddPersistence(this IServiceCollection services, IConfiguration configuration)
     {
         string? connectionString = configuration.GetConnectionString("innoshop-users")
-            ?? throw new InvalidOperationException("Connection string 'innoshop-users' not found"); ;
+            ?? throw new InvalidOperationException("Connection string 'innoshop-users' not found");
 
         if (connectionString.Contains("DataSource", StringComparison.OrdinalIgnoreCase) ||
         connectionString.Contains(":memory:", StringComparison.OrdinalIgnoreCase))

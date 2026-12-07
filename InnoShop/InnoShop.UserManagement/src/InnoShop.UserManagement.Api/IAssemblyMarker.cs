@@ -1,4 +1,4 @@
-﻿namespace InnoShop.UserManagement.Api;
+namespace InnoShop.UserManagement.Api;
 
 public interface IAssemblyMarker
 {

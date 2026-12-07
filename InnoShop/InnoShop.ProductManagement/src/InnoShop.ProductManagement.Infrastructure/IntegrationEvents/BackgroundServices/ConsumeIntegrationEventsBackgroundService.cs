@@ -1,5 +1,7 @@
-using InnoShop.SharedKernel.IntegrationEvents;
+using System.Text;
+using System.Text.Json;
 using InnoShop.ProductManagement.Infrastructure.IntegrationEvents.Settings;
+using InnoShop.SharedKernel.IntegrationEvents;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -7,8 +9,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using System.Text;
-using System.Text.Json;
 
 namespace InnoShop.ProductManagement.Infrastructure.IntegrationEvents.BackgroundServices;
 
@@ -80,6 +80,7 @@ public class ConsumeIntegrationEventsBackgroundService(
                 {
                     await _channel.BasicAckAsync(eventArgs.DeliveryTag, multiple: false);
                 }
+
                 return;
             }
 

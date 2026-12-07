@@ -7,7 +7,6 @@ using InnoShop.UserManagement.Domain.UserAggregate;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-
 namespace InnoShop.UserManagement.Infrastructure.Security.TokenGenerator;
 
 public class JwtTokenGenerator(IOptions<JwtSettings> jwtOptions) : IJwtTokenGenerator

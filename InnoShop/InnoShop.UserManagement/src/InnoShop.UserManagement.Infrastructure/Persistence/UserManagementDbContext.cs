@@ -1,15 +1,14 @@
+using System.Reflection;
+using InnoShop.SharedKernel.Common;
 using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Domain.Common.EventualConsistency;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using InnoShop.UserManagement.Infrastructure.IntegrationEvents;
 using InnoShop.UserManagement.Infrastructure.Middleware;
-using InnoShop.SharedKernel.Common;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using System.Reflection;
-using InnoShop.UserManagement.Domain.Common.EventualConsistency;
-
 
 namespace InnoShop.UserManagement.Infrastructure.Persistence;
 
@@ -23,7 +22,6 @@ public class UserManagementDbContext(
     public DbSet<User> Users { get; set; } = null!;
     // public DbSet<Product> Products { get; set; } = null!;
     public DbSet<OutboxIntegrationEvent> OutboxIntegrationEvents { get; set; } = null!;
-
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -81,7 +79,10 @@ public class UserManagementDbContext(
     }
     private void AddDomainEventsToOfflineProcessingQueue(List<IDomainEvent> domainEvents)
     {
-        if (httpContextAccessor.HttpContext is null) return;
+        if (httpContextAccessor.HttpContext is null)
+        {
+            return;
+        }
 
         if (!httpContextAccessor.HttpContext.Items.TryGetValue(EventualConsistencyMiddleware.DomainEventsKey, out var value)
             || value is not Queue<IDomainEvent> domainEventsQueue)

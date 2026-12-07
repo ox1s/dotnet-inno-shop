@@ -43,7 +43,10 @@ public sealed class Product : AggregateRoot
 
     public ErrorOr<Success> Update(string title, string description, Price price)
     {
-        if (string.IsNullOrWhiteSpace(title)) return ProductErrors.InvalidTitle;
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            return ProductErrors.InvalidTitle;
+        }
 
         Title = title;
         Description = description;

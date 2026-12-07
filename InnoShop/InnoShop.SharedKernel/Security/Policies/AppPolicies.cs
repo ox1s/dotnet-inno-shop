@@ -1,4 +1,5 @@
-﻿namespace InnoShop.SharedKernel.Security.Policies;
+namespace InnoShop.SharedKernel.Security.Policies;
+
 public static class AppPolicies
 {
     public const string SelfOrAdmin = "SelfOrAdminPolicy";

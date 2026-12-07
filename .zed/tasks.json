@@ -20,8 +20,10 @@
     "save": "all"
   },
   {
+    // IDE0130's fixer crashes `dotnet format` ("Changing document properties is not
+    // supported"), so namespace/folder mismatches are fixed by hand (Ctrl+.) instead.
     "label": "dotnet: format",
-    "command": "dotnet format InnoShop.slnx",
+    "command": "dotnet format InnoShop.slnx --exclude-diagnostics IDE0130",
     "cwd": "$ZED_WORKTREE_ROOT/InnoShop",
     "save": "all"
   },

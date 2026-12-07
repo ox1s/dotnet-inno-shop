@@ -1,4 +1,4 @@
-﻿namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.Settings;
+namespace InnoShop.UserManagement.Infrastructure.IntegrationEvents.Settings;
 
 public class MessageBrokerSettings
 {

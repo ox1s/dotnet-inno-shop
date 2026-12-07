@@ -1,8 +1,8 @@
+using System.Reflection;
 using ErrorOr;
 using InnoShop.UserManagement.Application.Common.Interfaces;
-using MediatR;
-using System.Reflection;
 using InnoShop.UserManagement.Application.Common.Security;
+using MediatR;
 
 namespace InnoShop.UserManagement.Application.Common.Behaviours;
 

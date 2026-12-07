@@ -21,13 +21,20 @@ public class CreateProductCommandHandler(
         }
 
         var priceResult = Price.Create(command.Price);
-        if (priceResult.IsError) return priceResult.Errors;
+        if (priceResult.IsError)
+        {
+            return priceResult.Errors;
+        }
 
         var images = new List<Image>();
         foreach (var imageUrl in command.ImageUrls)
         {
             var imageResult = Image.Create(imageUrl);
-            if (imageResult.IsError) return imageResult.Errors;
+            if (imageResult.IsError)
+            {
+                return imageResult.Errors;
+            }
+
             images.Add(imageResult.Value);
         }
 

@@ -3,9 +3,9 @@ using InnoShop.UserManagement.Application.Authentication.Commands.ResetPassword;
 using InnoShop.UserManagement.Application.SubcutaneousTests.Common;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using InnoShop.UserManagement.Infrastructure.Persistence;
-using InnoShop.UserManagement.TestCommon.UserAggregate;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
+using TestCommon.UserAggregate;
 
 namespace InnoShop.UserManagement.Application.SubcutaneousTests.Authentication.Commands;
 

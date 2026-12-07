@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using InnoShop.UserManagement.Application.Common.Interfaces;
-using Microsoft.AspNetCore.Http;
+using InnoShop.UserManagement.Application.Common.Models;
 using Throw;
 
-namespace InnoShop.UserManagement.Api.Common.Interfaces;
+namespace InnoShop.UserManagement.Api.Services.CurrentUserProvider;
 
 public class CurrentUserProvider(IHttpContextAccessor httpContextAccessor) : ICurrentUserProvider
 {

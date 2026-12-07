@@ -1,4 +1,4 @@
-﻿using InnoShop.SharedKernel.Common;
+using InnoShop.SharedKernel.Common;
 
 namespace InnoShop.UserManagement.Domain.UserAggregate.Events;
 

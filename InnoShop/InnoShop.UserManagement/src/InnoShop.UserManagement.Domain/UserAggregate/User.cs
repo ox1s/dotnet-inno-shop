@@ -1,10 +1,8 @@
 using System.Security.Cryptography;
 using ErrorOr;
 using InnoShop.SharedKernel.Common;
-using InnoShop.UserManagement.Domain.Common;
 using InnoShop.UserManagement.Domain.Common.Interfaces;
 using InnoShop.UserManagement.Domain.UserAggregate.Events;
-using Throw;
 
 namespace InnoShop.UserManagement.Domain.UserAggregate;
 
@@ -25,7 +23,6 @@ public sealed class User : AggregateRoot
 
     private string _passwordHash = null!;
 
-
     private User(
         Email email,
         string passwordHash,
@@ -41,12 +38,20 @@ public sealed class User : AggregateRoot
     }
     public ErrorOr<Success> VerifyEmail(string token)
     {
-        if (IsEmailVerified) return Error.Conflict(description: "Email already verified");
+        if (IsEmailVerified)
+        {
+            return Error.Conflict(description: "Email already verified");
+        }
 
-        if (EmailVerificationToken != token) return Error.Validation(description: "Invalid token");
+        if (EmailVerificationToken != token)
+        {
+            return Error.Validation(description: "Invalid token");
+        }
 
         if (DateTime.UtcNow > EmailVerificationTokenExpiration)
+        {
             return Error.Validation(description: "Token expired");
+        }
 
         _roles.Add(Role.Verified);
         IsEmailVerified = true;
@@ -78,12 +83,18 @@ public sealed class User : AggregateRoot
         {
             return Error.Validation("User.InvalidResetToken", "Invalid or expired password reset token.");
         }
+
         if (DateTime.UtcNow > PasswordResetTokenExpiration)
         {
             return Error.Validation("User.ExpiredResetToken", "The password reset token has expired.");
         }
+
         var hashResult = passwordHasher.HashPassword(newPassword);
-        if (hashResult.IsError) return hashResult.Errors;
+        if (hashResult.IsError)
+        {
+            return hashResult.Errors;
+        }
+
         _passwordHash = hashResult.Value;
         PasswordResetToken = null;
         PasswordResetTokenExpiration = null;
@@ -123,6 +134,7 @@ public sealed class User : AggregateRoot
         {
             return UserErrors.UserAlreadyActivated;
         }
+
         IsActive = true;
 
         // _domainEvents.Add(new UserActivated(Id));
@@ -134,6 +146,7 @@ public sealed class User : AggregateRoot
         {
             return UserErrors.UserAlreadyDeactivated;
         }
+
         IsActive = false;
 
         return Result.Success;

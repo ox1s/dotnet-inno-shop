@@ -1,8 +1,8 @@
-﻿using InnoShop.UserManagement.Infrastructure.Security.TokenGenerator;
+using System.Text;
+using InnoShop.UserManagement.Infrastructure.Security.TokenGenerator;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
-using System.Text;
 
 namespace InnoShop.UserManagement.Infrastructure.Security.TokenValidation;
 

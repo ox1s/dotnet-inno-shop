@@ -1,11 +1,8 @@
-using System.Net;
-using System.Net.Http.Json;
 using FluentAssertions;
 using InnoShop.UserManagement.Api.IntegrationTests.Common;
 using InnoShop.UserManagement.Contracts.Authentication;
 using InnoShop.UserManagement.Domain.UserAggregate;
 using Microsoft.EntityFrameworkCore;
-using Xunit;
 
 namespace InnoShop.UserManagement.Api.IntegrationTests;
 

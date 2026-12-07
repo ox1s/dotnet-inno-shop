@@ -1,4 +1,4 @@
-﻿using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Application.Common.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
@@ -35,7 +35,6 @@ public class EmailVerificationLinkFactory(
             {
                 throw new Exception($"Invalid AppUrl configuration: {appUrl}");
             }
-
 
             uri = linkGenerator.GetUriByName(
                 "VerifyEmailRoute",

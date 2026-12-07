@@ -1,5 +1,4 @@
 using ErrorOr;
-using InnoShop.SharedKernel.Common;
 using InnoShop.UserManagement.Application.Common.Interfaces;
 using InnoShop.UserManagement.Domain.Common.Interfaces;
 using InnoShop.UserManagement.Domain.UserAggregate;
@@ -16,13 +15,22 @@ public class ResetPasswordCommandHandler(
     public async Task<ErrorOr<Success>> Handle(ResetPasswordCommand request, CancellationToken cancellationToken)
     {
         var emailResult = Email.Create(request.Email);
-        if (emailResult.IsError) return emailResult.Errors;
+        if (emailResult.IsError)
+        {
+            return emailResult.Errors;
+        }
 
         var user = await usersRepository.GetByEmailAsync(emailResult.Value, cancellationToken);
-        if (user is null) return UserErrors.UserNotFound;
-        
+        if (user is null)
+        {
+            return UserErrors.UserNotFound;
+        }
+
         var result = user.ResetPassword(request.Token, request.NewPassword, passwordHasher);
-        if (result.IsError) return result.Errors;
+        if (result.IsError)
+        {
+            return result.Errors;
+        }
 
         await usersRepository.UpdateAsync(user, cancellationToken);
         await unitOfWork.CommitChangesAsync(cancellationToken);

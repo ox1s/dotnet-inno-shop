@@ -1,9 +1,8 @@
 using InnoShop.SharedKernel.Common;
 using InnoShop.UserManagement.Domain.Common.EventualConsistency;
+using InnoShop.UserManagement.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.AspNetCore.Http;
-
-using InnoShop.UserManagement.Infrastructure.Persistence;
 
 namespace InnoShop.UserManagement.Infrastructure.Middleware;
 

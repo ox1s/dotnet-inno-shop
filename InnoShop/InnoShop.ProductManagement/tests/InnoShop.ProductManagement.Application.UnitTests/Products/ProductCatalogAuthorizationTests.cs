@@ -1,6 +1,7 @@
 using ErrorOr;
 using FluentAssertions;
 using InnoShop.ProductManagement.Application.Common.Interfaces;
+using InnoShop.ProductManagement.Application.Common.Models;
 using InnoShop.ProductManagement.Application.Products.Commands.CreateProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.DeleteProduct;
 using InnoShop.ProductManagement.Application.Products.Commands.UpdateProduct;

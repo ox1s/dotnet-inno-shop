@@ -1,11 +1,10 @@
-﻿using ErrorOr;
+using ErrorOr;
 using FluentAssertions;
 using InnoShop.UserManagement.Domain.Common.Interfaces;
 using InnoShop.UserManagement.Domain.UserAggregate;
-using InnoShop.UserManagement.TestCommon.TestConstants;
-using InnoShop.UserManagement.TestCommon.UserAggregate;
+using TestCommon.UserAggregate;
 
-namespace InnoShop.UserManagement.Domain.UnitTests;
+namespace InnoShop.UserManagement.Domain.UnitTests.UserAggregate;
 
 public class UserTests
 {
@@ -137,7 +136,6 @@ public class UserTests
         result.FirstError.Code.Should().Be("User.InvalidResetToken");
         user.PasswordResetToken.Should().NotBeNull(); // Token should still exist
     }
-
 
     [Fact]
     public void ResetPassword_WhenTokenIsNull_ShouldReturnError()

@@ -1,4 +1,4 @@
-﻿using InnoShop.UserManagement.Domain.UserAggregate;
+using InnoShop.UserManagement.Domain.UserAggregate;
 
 namespace InnoShop.UserManagement.Contracts.Authentication;
 

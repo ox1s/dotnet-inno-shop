@@ -1,8 +1,7 @@
 using InnoShop.UserManagement.Domain.UserAggregate;
-using InnoShop.UserManagement.TestCommon.TestConstants;
+using TestCommon.TestConstans;
 
-
-namespace InnoShop.UserManagement.TestCommon.UserAggregate;
+namespace TestCommon.UserAggregate;
 
 public static class UserFactory
 {

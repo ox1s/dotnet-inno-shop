@@ -9,7 +9,11 @@ public class ProductsRepository(ProductManagementDbContext dbContext) : IProduct
     public async Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken, bool ignoreQueryFilters = false)
     {
         var query = dbContext.Products.AsQueryable();
-        if (ignoreQueryFilters) query = query.IgnoreQueryFilters();
+        if (ignoreQueryFilters)
+        {
+            query = query.IgnoreQueryFilters();
+        }
+
         return await query.FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
     }
 

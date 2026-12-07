@@ -44,5 +44,4 @@ builder.AddDotnetProject("users-api", "../InnoShop.UserManagement/src/InnoShop.U
     .WithEnvironment("AppUrl", "https://localhost:7152")
     .WithEnvironment("WebAppUrl", "http://localhost:5173");
 
-
 builder.Build().Run();

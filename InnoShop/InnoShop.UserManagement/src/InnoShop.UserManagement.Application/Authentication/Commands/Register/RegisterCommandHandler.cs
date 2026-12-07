@@ -20,7 +20,10 @@ public class RegisterCommandHandler(
     public async Task<ErrorOr<AuthenticationResult>> Handle(RegisterCommand command, CancellationToken cancellationToken)
     {
         var emailResult = Email.Create(command.Email);
-        if (emailResult.IsError) return emailResult.Errors;
+        if (emailResult.IsError)
+        {
+            return emailResult.Errors;
+        }
 
         var email = emailResult.Value;
         if (await usersRepository.ExistsByEmailAsync(email, cancellationToken))
@@ -29,19 +32,19 @@ public class RegisterCommandHandler(
         }
 
         var hashPasswordResult = passwordHasher.HashPassword(command.Password);
-        if (hashPasswordResult.IsError) return hashPasswordResult.Errors;
-
+        if (hashPasswordResult.IsError)
+        {
+            return hashPasswordResult.Errors;
+        }
 
         var user = User.CreateUser(
             email,
             hashPasswordResult.Value);
 
-
         await usersRepository.AddUserAsync(user, cancellationToken);
         await unitOfWork.CommitChangesAsync(cancellationToken);
 
         var verificationLink = linkFactory.Create(user.Id, user.EmailVerificationToken!);
-
 
         await emailSender.SendEmailAsync(
             to: user.Email.Value,

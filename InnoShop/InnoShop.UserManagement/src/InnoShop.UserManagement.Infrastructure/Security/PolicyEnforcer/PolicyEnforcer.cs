@@ -1,9 +1,9 @@
-﻿using InnoShop.UserManagement.Domain.UserAggregate;
-using InnoShop.UserManagement.Application.Common.Interfaces;
 using ErrorOr;
 using InnoShop.SharedKernel.Security.Policies;
+using InnoShop.UserManagement.Application.Common.Interfaces;
+using InnoShop.UserManagement.Application.Common.Models;
 using InnoShop.UserManagement.Application.Common.Security;
-
+using InnoShop.UserManagement.Domain.UserAggregate;
 
 namespace InnoShop.UserManagement.Infrastructure.Security.PolicyEnforcer;
 

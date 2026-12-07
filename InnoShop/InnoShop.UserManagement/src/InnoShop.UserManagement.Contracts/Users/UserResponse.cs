@@ -1,4 +1,4 @@
-﻿namespace InnoShop.UserManagement.Contracts.Users;
+namespace InnoShop.UserManagement.Contracts.Users;
 
 public record UserResponse(
     Guid Id,

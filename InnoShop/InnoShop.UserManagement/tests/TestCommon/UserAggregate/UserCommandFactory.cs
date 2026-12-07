@@ -1,8 +1,8 @@
-﻿using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
+using InnoShop.UserManagement.Application.Authentication.Commands.ForgotPassword;
 using InnoShop.UserManagement.Application.Authentication.Commands.Register;
-using InnoShop.UserManagement.TestCommon.TestConstants;
+using TestCommon.TestConstans;
 
-namespace InnoShop.UserManagement.TestCommon.UserAggregate;
+namespace TestCommon.UserAggregate;
 
 public static class UserCommandFactory
 {

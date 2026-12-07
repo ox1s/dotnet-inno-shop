@@ -1,3 +1,3 @@
-﻿namespace InnoShop.SharedKernel.IntegrationEvents.UserManagement;
+namespace InnoShop.SharedKernel.IntegrationEvents.UserManagement;
 
 public record UserRegisteredIntegrationEvent(Guid UserId) : IIntegrationEvent;
